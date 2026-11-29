@@ -50,7 +50,7 @@ ${h.table(['Council', 'Parish average at D', 'Band D', 'Band E', 'Change on 2025
 <p>Converted barns, stables and garages used by relatives are a frequent case in the countryside. If an annexe has its own kitchen and bathroom it is usually banded separately by the Valuation Office Agency. The ${h.src('leg_exempt', 'Exempt Dwellings Order')} removes the charge entirely when the annexe is lived in by a dependent relative of the main household, for instance a parent aged 65 or over. Otherwise, an annexe used by a family member or as part of the main home receives a ${h.pc(h.P.discounts.annexFamily)} discount, so a Band A annexe would cost about ${h.m(annex)} a year at the average county rate. The ${h.a('council-tax-annexes', 'annexes guide')} sets out each case.</p>
 
 <h2>Second homes and empty homes</h2>
-<p>English councils may add up to 100 % on second homes and between 100 % and 300 % on long-term empty homes, depending on how long they have been empty. Check Wiltshire Council's own decision for ${h.P.taxYear} before relying on a figure, then select the case in the calculator and type the rate. The ${h.src('gov_second_empty', 'GOV.UK rules')} and the ${h.a('second-home-council-tax', 'second home guide')} explain who is caught and the exceptions.</p>
+<p>English councils may add up to 100% on second homes and between 100% and 300% on long-term empty homes, depending on how long they have been empty. Check Wiltshire Council's own decision for ${h.P.taxYear} before relying on a figure, then select the case in the calculator and type the rate. The ${h.src('gov_second_empty', 'GOV.UK rules')} and the ${h.a('second-home-council-tax', 'second home guide')} explain who is caught and the exceptions.</p>
 `;
   },
 });

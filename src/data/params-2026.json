@@ -205,7 +205,7 @@
         212000,
         null
       ],
-      "ratioChange": "1 April 2017 (bands E to H raised by 7.5 %, 12.5 %, 17.5 % and 22.5 %)"
+      "ratioChange": "1 April 2017 (bands E to H raised by 7.5%, 12.5%, 17.5% and 22.5%)"
     }
   },
   "scottishWater": {
@@ -243,13 +243,13 @@
     ],
     "ratioDen": 360,
     "ctrReductionMax": 0.35,
-    "note": "Same charge in every council area. The 25 % single occupier discount and the disabled band reduction apply to the water and waste water charges as well (Highland Council 2026 to 2027 table); a premium on a second or long-term empty home does not."
+    "note": "Same charge in every council area. The 25% single occupier discount and the disabled band reduction apply to the water and waste water charges as well (Highland Council 2026 to 2027 table); a premium on a second or long-term empty home does not."
   },
   "discounts": {
     "singlePerson": 0.25,
     "allDisregarded": 0.5,
     "disabledBandAFraction": 1,
-    "disabledBandANote": "A Band A home that qualifies is charged 5/9 of Band D instead of 6/9 (England and Wales) or 200/360 instead of 240/360 (Scotland): a cut of one sixth, about 17 %.",
+    "disabledBandANote": "A Band A home that qualifies is charged 5/9 of Band D instead of 6/9 (England and Wales) or 200/360 instead of 240/360 (Scotland): a cut of one sixth, about 17%.",
     "annexFamily": 0.5
   },
   "premiums": {

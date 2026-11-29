@@ -26,7 +26,7 @@ export default definePage({
     return [
       { q: 'Who pays council tax in a Brighton house shared by students and one worker?', a: `The adult who is not a full-time student is liable for the whole bill, but the students are disregarded, so that person is treated as living alone and gets ${h.pc(h.P.discounts.singlePerson)} off. In Band C that brings the charge from ${h.m2(h.E.bandCharge(c, 2))} to ${h.m2(one.annual)}. With two or more non-students, the full charge applies.` },
       { q: 'Why do Hanover Crescent and Royal Crescent have different council tax charges?', a: 'Brighton and Hove City Council treats Hanover Crescent, Marine Square and Royal Crescent as enclosures and publishes a separate set of band charges for each, alongside Rottingdean Parish, which has its own parish precept. Homes there pay slightly more than the rest of the city. The council\'s page of charges for the year gives the exact figure for every band.' },
-      { q: 'When did Brighton and Hove start charging double on second homes?', a: 'From 1 April 2025. The council approved the premium on 1 February 2024, giving the year of notice the law requires, and it now adds 100 % to the bill of a furnished home that nobody lives in as a main home, including furnished lets between tenants. The extra is payable from the day the home becomes empty.' },
+      { q: 'When did Brighton and Hove start charging double on second homes?', a: 'From 1 April 2025. The council approved the premium on 1 February 2024, giving the year of notice the law requires, and it now adds 100% to the bill of a furnished home that nobody lives in as a main home, including furnished lets between tenants. The extra is payable from the day the home becomes empty.' },
     ];
   },
   body: (h) => {
@@ -49,7 +49,7 @@ ${h.table(['Council', 'Type', 'Band C', 'Band D', 'Change on 2025/26'], rows, `$
 <p>The South East average Band D is ${h.m2(avg)}, so the city charge is ${h.m(Math.abs(c.bandD - avg))} ${c.bandD > avg ? 'above' : 'below'} it. The ${h.a('region-south-east', 'South East page')} lists every council in the region.</p>
 
 <h2>Second homes, holiday flats and empty homes</h2>
-<p>Since 1 April 2025 a furnished property that is nobody's main home, whether a weekend flat or a furnished let between tenants, pays a 100 % premium from the first day it is empty. Unfurnished homes empty for over a year pay 100 % extra, rising to 200 % after five years and 300 % after ten. A Band B house empty for five years therefore costs ${h.m2(lt.annual)} instead of ${h.m2(h.E.bandCharge(c, 1))}. The ${h.src('gov_second_empty', 'GOV.UK page')} and the ${h.a('second-home-council-tax', 'second home guide')} explain the exceptions, such as homes on the market for sale or let.</p>
+<p>Since 1 April 2025 a furnished property that is nobody's main home, whether a weekend flat or a furnished let between tenants, pays a 100% premium from the first day it is empty. Unfurnished homes empty for over a year pay 100% extra, rising to 200% after five years and 300% after ten. A Band B house empty for five years therefore costs ${h.m2(lt.annual)} instead of ${h.m2(h.E.bandCharge(c, 1))}. The ${h.src('gov_second_empty', 'GOV.UK page')} and the ${h.a('second-home-council-tax', 'second home guide')} explain the exceptions, such as homes on the market for sale or let.</p>
 `;
   },
 });

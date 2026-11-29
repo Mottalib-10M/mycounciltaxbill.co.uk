@@ -20,8 +20,8 @@ const m = (n: number) => formatMoney(Math.round(n), 0);
 const m2 = (n: number) => formatMoney(n, 2);
 const HOUSEHOLD = [
   { value: 'two', label: 'Two or more adults who count' },
-  { value: 'one', label: 'One adult who counts (25 % off)' },
-  { value: 'none', label: 'Nobody counts, all disregarded (50 % off)' },
+  { value: 'one', label: 'One adult who counts (25% off)' },
+  { value: 'none', label: 'Nobody counts, all disregarded (50% off)' },
   { value: 'exempt', label: 'Only full-time students (exempt)' },
 ];
 const OCC = [{ value: 'main', label: 'Someone’s main home' }, { value: 'second', label: 'Second home, furnished' }, { value: 'empty', label: 'Empty and unfurnished' }];
@@ -59,7 +59,7 @@ export default function CouncilCalc({ council: c0 = 'birmingham', band: b0 = 1, 
   const cheapest = inNation(c.nation).reduce((a, x) => (x.bandD < a.bandD ? x : a));
   const share = () => { try { navigator.clipboard.writeText(window.location.href); setCopied(true); setTimeout(() => setCopied(false), 2000); } catch { /* clipboard refused */ } };
   const id = (x: string) => `${idPrefix}-${x}`;
-  const capText = occupancy === 'main' ? '' : cap === null ? 'Your council sets it; 100 % is the national default' : cap === 0 ? 'No premium at this stage' : `Up to ${Math.round(cap * 100)} % here; 0 if your council does not charge it`;
+  const capText = occupancy === 'main' ? '' : cap === null ? 'Your council sets it; 100% is the national default' : cap === 0 ? 'No premium at this stage' : `Up to ${Math.round(cap * 100)}% here; 0 if your council does not charge it`;
 
   return (
     <div data-chrome className="rechner border border-navy-300 bg-white p-4 sm:p-5">

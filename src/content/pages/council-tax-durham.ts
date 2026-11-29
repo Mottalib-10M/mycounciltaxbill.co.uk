@@ -11,7 +11,7 @@ export default definePage({
   nav: 'County Durham',
   card: 'County Durham bands for 2026/27, the parish share across 129 local councils, and the premiums on empty and second homes.',
   title: 'Durham Council Tax 2026/27: Band A to H and Parish Charges',
-  description: 'Durham council tax 2026/27 from Band A upwards, the parish and town council share, premiums of up to 300 % on empty homes and a North East comparison.',
+  description: 'Durham council tax 2026/27 from Band A upwards, the parish and town council share, premiums of up to 300% on empty homes and a full North East comparison.',
   h1: 'County Durham council tax 2026/27',
   intro: 'A large unitary county with a parish or town council in most communities and council tax bills that start well below the English average in the lowest band.',
   resume: (h) => {
@@ -25,7 +25,7 @@ export default definePage({
     return [
       { q: 'How much more does a long-term empty home pay in County Durham?', a: `Durham County Council charges double after one year empty and unfurnished, three times after five years and four times after ten, the highest tiers allowed. For a Band A house empty for ten years that is ${h.m2(h.E.bill({ council: 'durham', band: 0, occupancy: 'empty', emptyYears: 10 }).annual)} instead of ${h.m2(h.E.bandCharge(c, 0))}. In the first year empty, the normal charge applies with no discount.` },
       { q: 'Do Durham University students pay council tax?', a: `Not if every adult in the home is a full-time student: the home is then exempt, whether it is a hall, a college room or a shared house. Students should give the council proof of their course from the university. If a non-student lives with them, that person pays the bill with the ${h.pc(h.P.discounts.singlePerson)} reduction for an adult counted alone.` },
-      { q: 'Does County Durham charge a premium on holiday cottages?', a: `A furnished home that is nobody's main residence counts as a second home and has paid twice the normal charge in County Durham since 1 April 2025, under the council's 100 % premium. A Band C cottage therefore pays ${h.m2(h.E.bill({ council: 'durham', band: 2, occupancy: 'second' }).annual)}. Homes let as holiday accommodation for enough days a year may instead pay business rates.` },
+      { q: 'Does County Durham charge a premium on holiday cottages?', a: `A furnished home that is nobody's main residence counts as a second home and has paid twice the normal charge in County Durham since 1 April 2025, under the council's 100% premium. A Band C cottage therefore pays ${h.m2(h.E.bill({ council: 'durham', band: 2, occupancy: 'second' }).annual)}. Homes let as holiday accommodation for enough days a year may instead pay business rates.` },
     ];
   },
   body: (h) => {
@@ -45,7 +45,7 @@ ${h.table(['Council', 'Band A', 'Band B', 'Band D', 'Parish average at D'], rows
 <p>The North East average Band D is ${h.m2(h.E.average(ne))}. The ${h.a('region-north-east', 'North East page')} ranks all ${ne.length} councils, and ${h.ca('newcastle-upon-tyne')} has its own page.</p>
 
 <h2>Empty and second homes</h2>
-<p>Since 1 April 2025, County Durham has added a 100 % premium to second homes. Homes empty and unfurnished pay 100 % extra between one and five years, 200 % from five years and 300 % from ten. For the first year a vacant home pays the full charge, with no empty discount. The exceptions in the ${h.src('mhclg_premiums', 'government guidance')}, for example for homes on the market or awaiting probate, apply in Durham too, and the ${h.a('empty-property-council-tax', 'empty property page')} explains how to claim one.</p>
+<p>Since 1 April 2025, County Durham has added a 100% premium to second homes. Homes empty and unfurnished pay 100% extra between one and five years, 200% from five years and 300% from ten. For the first year a vacant home pays the full charge, with no empty discount. The exceptions in the ${h.src('mhclg_premiums', 'government guidance')}, for example for homes on the market or awaiting probate, apply in Durham too, and the ${h.a('empty-property-council-tax', 'empty property page')} explains how to claim one.</p>
 
 <h2>Reductions that matter in the lower bands</h2>
 <p>A home adapted for a disabled resident, for example with an extra bathroom or space for a wheelchair, is charged one band lower. In Band A there is no lower band, so the charge falls to five ninths of Band D: ${h.m2(dbr.annual)} instead of ${h.m2(h.E.bandCharge(c, 0))}. The ${h.src('gov_disabled', 'GOV.UK rules')} and the ${h.a('council-tax-disabled-band-reduction', 'Disabled Band Reduction guide')} explain the test. Households on a low income can apply for ${h.src('gov_ctr', 'Council Tax Reduction')}, which Durham runs under its own local scheme and which the calculator does not include. It is applied after every discount shown on this page, so the figures above are the starting point for any claim.</p>

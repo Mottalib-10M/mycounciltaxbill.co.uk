@@ -39,7 +39,7 @@ ${h.bandTable('bristol')}
 <p>The column for one adult applies the national discount of a quarter. At the other end, Band G and Band H homes pay fifteen and eighteen ninths of Band D, so a Band H bill is exactly three times a Band A bill.</p>
 
 <h2>The city, the police and the fire authority</h2>
-<p>Bristol keeps ${h.m2(own)} of every Band D bill, of which ${h.m2(p.asc!)} is the adult social care precept. The other ${h.m2(prec)} goes to two bodies covering a wider area: the Avon and Somerset Police and Crime Commissioner and Avon Fire Authority. According to the city's own guide to the bill, the police precept rose by about 5.1 % and the fire precept by about 5.5 % this year, more in percentage terms than the city's own increase, because both are allowed to add a fixed sum in pounds rather than a percentage.</p>
+<p>Bristol keeps ${h.m2(own)} of every Band D bill, of which ${h.m2(p.asc!)} is the adult social care precept. The other ${h.m2(prec)} goes to two bodies covering a wider area: the Avon and Somerset Police and Crime Commissioner and Avon Fire Authority. According to the city's own guide to the bill, the police precept rose by about 5.1% and the fire precept by about 5.5% this year, more in percentage terms than the city's own increase, because both are allowed to add a fixed sum in pounds rather than a percentage.</p>
 
 <h2>Bristol and the former county of Avon</h2>
 <p>The four unitary councils that cover the area once called Avon share one fire authority and, with Somerset, one police and crime commissioner. That makes them easy to compare, because only the council and parish shares differ:</p>

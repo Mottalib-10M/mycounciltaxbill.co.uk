@@ -18,13 +18,13 @@ export default definePage({
     const c = h.c('city-of-edinburgh'); const ch = h.E.change(c)!;
     const e = h.E.bill({ council: 'city-of-edinburgh', band: 4 });
     const avg = h.P.averages.scotland.bandD;
-    return `The City of Edinburgh Council charges ${h.m2(c.bandD)} at Band D for ${h.P.taxYear}, ${h.pc(ch.rate, 1)} more than the ${h.m2(c.bandDPrev!)} of 2025/26 and ${h.m(Math.abs(avg - c.bandD))} ${c.bandD < avg ? 'below' : 'above'} the Scottish average of ${h.m2(avg)}. A Band E home, where the calculator starts, is charged ${h.P.bands.scotland.num[4]}/${h.P.bands.scotland.den} of Band D: ${h.m2(e.councilTax)} of council tax, to which the council adds ${h.m2(e.water + e.sewerage)} of Scottish Water charges, for a total of ${h.m2(e.annual)}. Spread over ten months that is ${h.m2(e.regular)} a month after a first payment of ${h.m2(e.first)}. Second homes in the city have paid double since 1 April 2024. For ${h.P.taxYear} the premium stays at 100 %, after a planned rise to 300 % in April 2026 was suspended; the council has since decided to apply 300 % from 1 January 2027, so revised bills are to come. The council says this brought second homes into line with its policy on long-term empty homes.`;
+    return `The City of Edinburgh Council charges ${h.m2(c.bandD)} at Band D for ${h.P.taxYear}, ${h.pc(ch.rate, 1)} more than the ${h.m2(c.bandDPrev!)} of 2025/26 and ${h.m(Math.abs(avg - c.bandD))} ${c.bandD < avg ? 'below' : 'above'} the Scottish average of ${h.m2(avg)}. A Band E home, where the calculator starts, is charged ${h.P.bands.scotland.num[4]}/${h.P.bands.scotland.den} of Band D: ${h.m2(e.councilTax)} of council tax, to which the council adds ${h.m2(e.water + e.sewerage)} of Scottish Water charges, for a total of ${h.m2(e.annual)}. Spread over ten months that is ${h.m2(e.regular)} a month after a first payment of ${h.m2(e.first)}. Second homes in the city have paid double since 1 April 2024. For ${h.P.taxYear} the premium stays at 100%, after a planned rise to 300% in April 2026 was suspended; the council has since decided to apply 300% from 1 January 2027, so revised bills are to come. The council says this brought second homes into line with its policy on long-term empty homes.`;
   },
   faqs: (h) => {
     const c = h.c('city-of-edinburgh');
     const s = h.E.bill({ council: 'city-of-edinburgh', band: 5, occupancy: 'second', premium: h.P.premiums.scotland.default });
     return [
-      { q: 'How much does a second home in Edinburgh pay in 2026/27?', a: `Twice the normal council tax, plus the standard water charges, which are not doubled. A Band F flat used as a second home pays ${h.m2(s.annual)} for ${h.P.taxYear}, against ${h.m2(h.E.bill({ council: 'city-of-edinburgh', band: 5 }).annual)} for a main home. The council has decided to raise the premium to 300 % from 1 January 2027, with revised bills expected in December 2026.` },
+      { q: 'How much does a second home in Edinburgh pay in 2026/27?', a: `Twice the normal council tax, plus the standard water charges, which are not doubled. A Band F flat used as a second home pays ${h.m2(s.annual)} for ${h.P.taxYear}, against ${h.m2(h.E.bill({ council: 'city-of-edinburgh', band: 5 }).annual)} for a main home. The council has decided to raise the premium to 300% from 1 January 2027, with revised bills expected in December 2026.` },
       { q: 'Is Edinburgh council tax cheaper than Midlothian?', a: `Yes at every band, because the two councils use the same ratios and Edinburgh's Band D of ${h.m2(c.bandD)} is lower than Midlothian's ${h.m2(h.c('midlothian').bandD)} for ${h.P.taxYear}. The Scottish Water charges are identical in both, so the gap on a Band D bill is ${h.m(h.c('midlothian').bandD - c.bandD)} a year.` },
       { q: 'Does a short-term let in Edinburgh pay council tax or business rates?', a: 'A home let to visitors can move from council tax to non-domestic rates if it is available and actually let for enough days in the year under the Scottish rules. If it does not meet those tests, and nobody lives in it as a main home, it is treated as a second home and the city\'s premium applies. The assessor decides which list it belongs on.' },
     ];
@@ -44,9 +44,9 @@ ${h.bandTable('city-of-edinburgh')}
 <h2>The second home premium, step by step</h2>
 <p>Scottish councils have been able to charge more on second homes since April 2024. According to the City of Edinburgh Council, its own timeline is:</p>
 <ul>
-<li>from 1 April 2024, second homes paid 200 % of the normal council tax, a premium of 100 %;</li>
-<li>a rise to a 300 % premium planned for 1 April 2026 was suspended, so ${h.P.taxYear} bills carry the standard charge plus 100 %;</li>
-<li>on 27 August 2026 the council decided to move from 100 % to 300 % with effect from 1 January 2027, with revised bills to follow in December 2026.</li>
+<li>from 1 April 2024, second homes paid 200% of the normal council tax, a premium of 100%;</li>
+<li>a rise to a 300% premium planned for 1 April 2026 was suspended, so ${h.P.taxYear} bills carry the standard charge plus 100%;</li>
+<li>on 27 August 2026 the council decided to move from 100% to 300% with effect from 1 January 2027, with revised bills to follow in December 2026.</li>
 </ul>
 <p>The premium applies to council tax only. A Band G second home pays ${h.m2(gs.annual)} for ${h.P.taxYear} at the current rate. The amount from January 2027 is to come once revised bills are issued. The national framework is in the ${h.src('scot_circular_2026', 'Scottish Government circular of March 2026')}, and the ${h.a('second-home-council-tax', 'second home guide')} compares the rules across the UK.</p>
 

@@ -11,7 +11,7 @@ export default definePage({
   nav: 'People who are disregarded',
   card: 'Carers, apprentices, school leavers and others who do not count, and what that does to the bill.',
   title: 'Council Tax Disregards 2026/27: Who Does Not Count as Adult',
-  description: 'Council tax disregards 2026/27: carers, apprentices, school leavers, severe mental impairment, hospital and care home stays, and the 25 % or 50 % they give.',
+  description: 'Council tax disregards 2026/27: carers, apprentices, school leavers, severe mental impairment, hospital and care home stays, and the 25% or 50% they give.',
   h1: 'Who is disregarded for council tax',
   intro: 'The council tax bill assumes two adults. Every adult on this list is invisible to it.',
   resume: (h) => {
@@ -20,9 +20,9 @@ export default definePage({
   },
   faqs: (h) => [
     { q: 'Does a live-in carer count for council tax?', a: 'Not if they meet the conditions. A carer who lives with the person they look after, provides at least 35 hours of care a week, and is not that person\'s partner or the parent of a child under 18 is disregarded, provided the person cared for receives a qualifying disability benefit at the higher rates. Carers employed by a charity or a council on low pay are disregarded too.' },
-    { q: 'Does someone with dementia count for council tax?', a: 'A person with dementia can be disregarded as severely mentally impaired, if a doctor certifies a severe impairment of intelligence and social functioning that appears permanent, and the person receives a qualifying benefit such as Attendance Allowance or the daily living part of PIP. A spouse living with them then gets a 25 % discount.' },
+    { q: 'Does someone with dementia count for council tax?', a: 'A person with dementia can be disregarded as severely mentally impaired, if a doctor certifies a severe impairment of intelligence and social functioning that appears permanent, and the person receives a qualifying benefit such as Attendance Allowance or the daily living part of PIP. A spouse living with them then gets a 25% discount.' },
     { q: 'Is my 19 year old at college disregarded for council tax?', a: 'Yes, if child benefit is still paid for them, or if they are under 20 and on a course up to A level or equivalent of more than three months and at least 12 hours a week. Once they leave education and start work, they count as an adult from that date, and you need to tell the council.' },
-    { q: 'What happens to council tax when someone goes into a care home?', a: 'A resident who has moved permanently into a care home or hospital is disregarded at the home they left. If they lived there alone, that home becomes empty and is exempt for as long as it stays unoccupied. If a partner stays behind, the partner gets the 25 % single person discount.' },
+    { q: 'What happens to council tax when someone goes into a care home?', a: 'A resident who has moved permanently into a care home or hospital is disregarded at the home they left. If they lived there alone, that home becomes empty and is exempt for as long as it stays unoccupied. If a partner stays behind, the partner gets the 25% single person discount.' },
   ],
   body: (h) => {
     const P = h.P;
@@ -56,10 +56,10 @@ ${h.table(['Council', 'Band', 'Two or more count', 'One counts', 'Nobody counts'
 
 <h2>Severe mental impairment</h2>
 <p>This is the disregard most often missed. It covers people with a severe impairment of intelligence and social functioning that appears to be permanent, whatever the cause: dementia, a learning disability, a brain injury, a severe stroke, Parkinson's disease in its later stages. Two conditions apply. A registered medical practitioner, usually the GP, signs a certificate, and the person must be entitled to one of a list of benefits, among them Attendance Allowance, the daily living part of Personal Independence Payment, the higher or middle rate care part of Disability Living Allowance, or some elements of Universal Credit or Employment and Support Allowance (${h.src('gov_disabled', 'GOV.UK, discounts for disabled people')}).</p>
-<p>The effect is large. A couple where one partner has dementia pays 25 % less. A person with a severe impairment who lives alone, or only with other people who are impaired or students, pays nothing. The disregard can also be backdated to the date the conditions were first met, which in the case of a slow illness can mean several years: councils usually ask the GP for the date the impairment became severe.</p>
+<p>The effect is large. A couple where one partner has dementia pays 25% less. A person with a severe impairment who lives alone, or only with other people who are impaired or students, pays nothing. The disregard can also be backdated to the date the conditions were first met, which in the case of a slow illness can mean several years: councils usually ask the GP for the date the impairment became severe.</p>
 
 <h2>Carers</h2>
-<p>Two groups of carers are disregarded. A resident carer who looks after someone at home for at least 35 hours a week, if the person cared for receives a qualifying benefit at the higher rates and is not the carer's partner or child under 18. And a care worker employed or placed by a charity or a local authority, working at least 24 hours a week for low pay and living in the home of the person cared for, or in accommodation provided for the job. A daughter who moves in to look after her widowed father, who receives the higher rate of Attendance Allowance, is disregarded: her father pays 25 % less.</p>
+<p>Two groups of carers are disregarded. A resident carer who looks after someone at home for at least 35 hours a week, if the person cared for receives a qualifying benefit at the higher rates and is not the carer's partner or child under 18. And a care worker employed or placed by a charity or a local authority, working at least 24 hours a week for low pay and living in the home of the person cared for, or in accommodation provided for the job. A daughter who moves in to look after her widowed father, who receives the higher rate of Attendance Allowance, is disregarded: her father pays 25% less.</p>
 <p>A partner who cares for their partner is never disregarded as a carer, however many hours they give. The household may still qualify through the impairment disregard or the ${h.a('council-tax-disabled-band-reduction', 'Disabled Band Reduction')}.</p>
 
 <h2>People who are away</h2>
@@ -68,7 +68,7 @@ ${h.table(['Council', 'Band', 'Two or more count', 'One counts', 'Nobody counts'
 
 <h2>Telling the council</h2>
 <p>The council has no way of knowing that a resident is disregarded. You claim the discount, giving the person's name, date of birth, the group they fall into and the date it started, with evidence: a student certificate, a carer's details and the cared-for person's benefit letter, a GP's certificate, an apprenticeship agreement. When the situation ends, tell the council within 21 days: a student who graduates, an apprentice who finishes the scheme, a teenager who turns 18 and stops receiving child benefit for any reason.</p>
-${h.box('Checking a household', '<p>Write down every adult who lives at the address, then strike off those on the list above. If one name is left, claim the 25 %. If none is left, claim the 50 % or, if everyone struck off is a student or severely impaired, the exemption.</p>', 'tip')}
+${h.box('Checking a household', '<p>Write down every adult who lives at the address, then strike off those on the list above. If one name is left, claim the 25%. If none is left, claim the 50% or, if everyone struck off is a student or severely impaired, the exemption.</p>', 'tip')}
 
 <h2>Wales and Scotland</h2>
 <p>The list is essentially the same in all three nations, because it comes from the same 1992 Act. Small differences exist in the detail of the carer and apprentice categories, set by each nation's own orders. In Scotland the discount also applies to the water and waste water charges collected with council tax, so a disregarded resident is worth a little more there.</p>

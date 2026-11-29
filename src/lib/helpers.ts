@@ -32,7 +32,7 @@ export function helpers(strict = false) {
     /** £2,362.90 (pence kept, as councils publish band charges). */
     m2,
     num: (n: number) => formatNumber(n, 0),
-    /** 25 %, 4.99 % (decimals only when needed). */
+    /** 25%, 4.99% (decimals only when needed). */
     pc,
     /** “1 April 2026” from an ISO date. */
     date: (iso: string) => displayDate(iso, 'en-GB'),

@@ -9,9 +9,9 @@ export default definePage({
   sources: ['mhclg_levels', 'mhclg_release', 'gov_who_pays'],
   slug: 'west-midlands-council-tax',
   nav: 'West Midlands',
-  card: '30 councils, from the Black Country to the Welsh border, with Shropshire and Worcestershire\'s 9 % limits.',
+  card: '30 councils, from the Black Country to the Welsh border, with Shropshire and Worcestershire\'s 9% limits.',
   title: 'West Midlands Council Tax 2026/27: 30 Councils by Band',
-  description: 'West Midlands council tax 2026/27 for 30 councils, Dudley to Walsall: Bands A, D and H, the 9 % rises allowed in Shropshire and Worcestershire, county shares.',
+  description: 'West Midlands council tax 2026/27 for 30 councils, Dudley to Walsall: Bands A, D and H, the 9% rises allowed in Shropshire and Worcestershire, county shares.',
   h1: 'West Midlands council tax 2026/27',
   intro: 'The West Midlands has seven metropolitan boroughs, four unitary councils and three two-tier counties, two of which were allowed to raise council tax by up to nine per cent.',
   resume: (h) => {
@@ -20,7 +20,7 @@ export default definePage({
     return `The West Midlands region has ${L.length} billing authorities for ${h.P.taxYear}, with Band D charges from ${h.m2(lo.bandD)} in ${lo.name} to ${h.m2(hi.bandD)} in ${hi.name} for a home with two adults, and a simple average of ${h.m2(h.E.average(L))}. The seven metropolitan boroughs, Birmingham, Coventry, Dudley, Sandwell, Solihull, Walsall and Wolverhampton, share the same police and fire precepts, so their bills differ only by the councils' own charges. Two councils in the region received special referendum limits this year: ${ex.map((e) => `${e.name} ${h.pc(e.limit)}`).join(' and ')}. The Worcestershire limit applies to the county's share, which reaches every district below it, so Worcester, Wychavon and Wyre Forest had among the largest total rises in England. Staffordshire and Warwickshire districts have two-tier bills too, while Herefordshire, Shropshire, Telford and Wrekin and Stoke-on-Trent are unitary.`;
   },
   faqs: (h) => [
-    { q: 'Why did Shropshire council tax go up by 9 % this year?', a: `Shropshire Council asked the government for a higher limit because of pressure on its budget, and was allowed to raise its own share by up to ${h.pc(h.P.referendum.exceptions2627.find((e) => e.name === 'Shropshire')!.limit)} for ${h.P.taxYear} without a referendum. With police and fire added, the total Band D rose by ${h.pc(h.E.change(h.c('shropshire'))!.rate, 1)} to ${h.m2(h.c('shropshire').bandD)}.` },
+    { q: 'Why did Shropshire council tax go up by 9% this year?', a: `Shropshire Council asked the government for a higher limit because of pressure on its budget, and was allowed to raise its own share by up to ${h.pc(h.P.referendum.exceptions2627.find((e) => e.name === 'Shropshire')!.limit)} for ${h.P.taxYear} without a referendum. With police and fire added, the total Band D rose by ${h.pc(h.E.change(h.c('shropshire'))!.rate, 1)} to ${h.m2(h.c('shropshire').bandD)}.` },
     { q: 'Which Black Country council has the lowest council tax?', a: `Among Dudley, Sandwell, Walsall and Wolverhampton, ${h.c('dudley').name} has the lowest Band D at ${h.m2(h.c('dudley').bandD)} for ${h.P.taxYear}, and ${h.c('walsall').name} the highest at ${h.m2(h.c('walsall').bandD)}. In Band B, common across the Black Country, the gap between the two is ${h.m(h.E.bandCharge(h.c('walsall'), 1) - h.E.bandCharge(h.c('dudley'), 1))} a year for two adults.` },
     { q: 'Does the West Midlands mayor charge a council tax precept?', a: 'Not this year. The West Midlands Combined Authority, which covers the seven metropolitan boroughs, sets no council tax precept for 2026/27 according to the government\'s table. The police precept is set by the West Midlands police and crime commissioner and the fire precept by the fire authority.' },
   ],

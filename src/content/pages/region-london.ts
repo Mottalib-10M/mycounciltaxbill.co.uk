@@ -24,7 +24,7 @@ export default definePage({
     return [
       { q: 'Why is council tax in the City of London different from the boroughs?', a: `The City of London Corporation has its own police force, so it collects only ${h.m2(city.parts.county)} at Band D for the Greater London Authority instead of the full precept paid in the 32 boroughs. Its total Band D charge is ${h.m2(city.bandD)} for ${h.P.taxYear}, with fewer than ten thousand residents paying it.` },
       { q: 'Do London homes have higher bands than the rest of England?', a: 'Yes. Bands are based on 1991 values and London prices were already high, so a much larger share of London homes sits in Bands E to H than elsewhere in England. A low Band D charge such as Westminster\'s is therefore applied to many homes in the upper bands, and the bill per home is higher than the Band D figure suggests.' },
-      { q: 'Which London borough has the highest council tax?', a: 'At Band D, the highest charges for 2026/27 are in outer boroughs: Kingston upon Thames, Croydon and Harrow lead the table below. Croydon was allowed a rise of almost 15 % in 2023 after its financial crisis. Inner boroughs tend to charge less, partly because they draw more income from commercial property.' },
+      { q: 'Which London borough has the highest council tax?', a: 'At Band D, the highest charges for 2026/27 are in outer boroughs: Kingston upon Thames, Croydon and Harrow lead the table below. Croydon was allowed a rise of almost 15% in 2023 after its financial crisis. Inner boroughs tend to charge less, partly because they draw more income from commercial property.' },
     ];
   },
   body: (h) => {

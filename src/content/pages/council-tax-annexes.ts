@@ -11,7 +11,7 @@ export default definePage({
   nav: 'Annexes and granny flats',
   card: 'When an annex is exempt, when it pays half, and when it pays in full.',
   title: 'Council Tax on Annexes 2026/27: Exempt, Half or Full Charge',
-  description: 'Council tax on an annex or granny flat in 2026/27: exemption for a dependent relative, the 50 % reduction for family use in England, letting it out, premiums.',
+  description: 'Council tax on an annex or granny flat in 2026/27: exemption for a dependent relative, the 50% reduction for family use in England, letting it out, premiums.',
   h1: 'Council tax on an annex',
   intro: 'A self-contained annex usually has its own council tax band and its own bill. Who lives in it decides what that bill is.',
   resume: (h) => {
@@ -19,7 +19,7 @@ export default definePage({
     return `A self-contained annex, such as a granny flat over the garage or a converted outbuilding with its own kitchen and bathroom, is normally a separate dwelling for council tax, with its own band. What it pays depends on who uses it. An annex that is the home of a dependent relative of the main household, aged 65 or over or severely mentally impaired or substantially and permanently disabled, is exempt under Class W. In England, an annex lived in by any other relative of the person who pays for the main house, or used as part of the main home, gets a ${h.pc(h.P.discounts.annexFamily)} reduction under regulations in force since 1 April 2014. An annex let to someone outside the family pays the full charge. In East Devon a Band A annex costs ${h.m2(full)} for ${h.P.taxYear}, ${h.m2(full * (1 - h.P.discounts.annexFamily))} with the family reduction, and nothing when it is exempt.`;
   },
   faqs: (h) => [
-    { q: 'Does my adult son living in our annex pay council tax?', a: `In England the annex gets a ${h.pc(h.P.discounts.annexFamily)} reduction because he is a relative of the person who pays for the main house. If he lives there alone he may also get the 25 % single person discount, and the two reductions combine. If he were 65 or over, or disabled, the annex would be exempt.` },
+    { q: 'Does my adult son living in our annex pay council tax?', a: `In England the annex gets a ${h.pc(h.P.discounts.annexFamily)} reduction because he is a relative of the person who pays for the main house. If he lives there alone he may also get the 25% single person discount, and the two reductions combine. If he were 65 or over, or disabled, the annex would be exempt.` },
     { q: 'Is an annex with no kitchen a separate dwelling for council tax?', a: 'Usually not. The Valuation Office looks at whether the annex is self-contained, with its own facilities for living, and how it is used. A bedroom and shower room above the garage, sharing the family kitchen, is normally part of the main house and has no band of its own. Ask the Valuation Office if your annex has been banded separately in error.' },
     { q: 'Do I pay a second home premium on an empty annex?', a: 'No, in England an annex that forms part of a main home, or is used as part of it, is excepted from the second homes and empty homes premiums. It may also be exempt while empty if it cannot be let separately under planning rules, under Class T. Check how your council has classed it.' },
   ],
@@ -38,12 +38,12 @@ export default definePage({
 <p><strong>4. It is let to someone else: full charge.</strong> A tenant who is not a relative pays the full band charge on the annex, less any discount of their own, such as the single person discount.</p>
 
 <h2>Council tax discounts on top</h2>
-<p>The ${h.pc(h.P.discounts.annexFamily)} annex reduction is worked out after any other discount, so a relative who lives alone in the annex gets both: first 25 % off, then half of what is left. Band A annexes in five councils with many of them, ${h.P.taxYear}:</p>
+<p>The ${h.pc(h.P.discounts.annexFamily)} annex reduction is worked out after any other discount, so a relative who lives alone in the annex gets both: first 25% off, then half of what is left. Band A annexes in five councils with many of them, ${h.P.taxYear}:</p>
 ${h.table(['Council', 'Band A, full', 'Relative living there', 'Relative living alone'], rows, 'England. Annex as a separate dwelling with its own band.', ['l', 'r', 'r', 'r'])}
 <p>The calculator above gives the figure for any council, band and use.</p>
 
 <h2>Empty annexes</h2>
-<p>An annex that stands empty can be exempt under Class T if planning conditions prevent it from being let separately from the main house. Otherwise, an empty annex in England that is used as part of the main home gets the 50 % reduction. The premiums on ${h.a('second-home-council-tax', 'second homes')} and ${h.a('empty-property-council-tax', 'empty homes')} do not apply to an annex that forms part of, or is treated as part of, the main dwelling (${h.src('gov_second_empty', 'GOV.UK, second homes and empty properties')}, ${h.src('mhclg_premiums', 'MHCLG guidance on premiums')}).</p>
+<p>An annex that stands empty can be exempt under Class T if planning conditions prevent it from being let separately from the main house. Otherwise, an empty annex in England that is used as part of the main home gets the 50% reduction. The premiums on ${h.a('second-home-council-tax', 'second homes')} and ${h.a('empty-property-council-tax', 'empty homes')} do not apply to an annex that forms part of, or is treated as part of, the main dwelling (${h.src('gov_second_empty', 'GOV.UK, second homes and empty properties')}, ${h.src('mhclg_premiums', 'MHCLG guidance on premiums')}).</p>
 
 <h2>Common cases</h2>
 <p><strong>Parents move into the annex in their seventies.</strong> If they are 65 or over and relatives of someone in the main house, the annex is exempt. Their move does not change the main house's bill, unless the main house now has only one adult who counts.</p>
@@ -53,7 +53,7 @@ ${h.table(['Council', 'Band A, full', 'Relative living there', 'Relative living 
 
 <h2>Building or converting an annex</h2>
 <p>A new annex is banded by the Valuation Office once it is ready to live in, in the same way as any new home: by asking what it would have sold for on the valuation date. The council usually learns about it through building control or planning records, and the Valuation Office may ask you about its layout. Expect a separate band if the annex has its own kitchen and bathroom; expect none if it shares the main house's kitchen.</p>
-<p>Many annexes are built with a planning condition that they stay ancillary to the main house and are never sold or let separately. That condition matters twice for council tax. It supports the case that the annex is part of the main home, which brings the English 50 % reduction and keeps the premiums away. And if the annex is empty, it is the basis of the Class T exemption.</p>
+<p>Many annexes are built with a planning condition that they stay ancillary to the main house and are never sold or let separately. That condition matters twice for council tax. It supports the case that the annex is part of the main home, which brings the English 50% reduction and keeps the premiums away. And if the annex is empty, it is the basis of the Class T exemption.</p>
 
 <h2>Two bills or one</h2>
 <p>When the annex has its own band, the council sends two bills, one for each dwelling, even if they go to the same person. If a relative lives in the annex as their own home, the bill for the annex is in their name, and the reduction or exemption is applied to it. The main house's bill is unaffected, except that a parent who moves into an exempt annex no longer counts as an adult in the main house: if that leaves one adult there, the main house gets the single person discount.</p>

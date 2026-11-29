@@ -11,7 +11,7 @@ export default definePage({
   nav: 'Cornwall',
   card: 'Cornwall bands for 2026/27, the town and parish precepts that make up a large share of the bill, and the second homes premium.',
   title: 'Cornwall Council Tax 2026/27: Bands, Parishes, Second Homes',
-  description: 'Cornwall council tax 2026/27 for each band, the town and parish precepts, the Devon and Cornwall police share and the 100 % premium on furnished second homes.',
+  description: 'Cornwall council tax 2026/27 for each band, the town and parish precepts, the Devon and Cornwall police share and the 100% premium on furnished second homes.',
   h1: 'Cornwall council tax 2026/27',
   intro: 'A single unitary council, a town or parish council in almost every community, and a doubled council tax bill for second homes that continues this year.',
   resume: (h) => {
@@ -46,7 +46,7 @@ ${h.table(['Council', 'Band D', 'Parish average', 'Police', 'Fire'], rows, `${h.
 
 <h2>What a second home costs</h2>
 <p>Owners of a furnished home that nobody lives in as their main residence pay twice the band charge in ${h.P.taxYear}. The single person discount does not apply, since no one lives there:</p>
-${h.table(['Band', 'Main home, two adults', 'Second home'], sec, 'Cornwall average, with the 100 % second homes premium.', ['l', 'r', 'r'])}
+${h.table(['Band', 'Main home, two adults', 'Second home'], sec, 'Cornwall average, with the 100% second homes premium.', ['l', 'r', 'r'])}
 <p>The national framework, including the prescribed exceptions, is in the ${h.src('mhclg_premiums', 'government guidance on premiums')} and the ${h.a('second-home-council-tax', 'second homes guide')}. Homes left empty and unfurnished also attract a premium after a year, up to ${h.pc(h.P.premiums.england.emptyTiers[2].max)} after ten years under the ${h.src('gov_second_empty', 'national rules')}; check Cornwall's current rate before using the calculator, and see the ${h.a('empty-property-council-tax', 'empty homes page')} for the tiers.</p>
 
 <h2>Holiday lets are treated differently</h2>

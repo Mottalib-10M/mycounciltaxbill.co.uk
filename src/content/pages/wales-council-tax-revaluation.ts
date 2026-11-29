@@ -50,7 +50,7 @@ ${h.table(['Band', `Value on ${W.valuationDate}`, 'Share of Band D', 'At the Wel
 <p>In short, the Act sets the rhythm and the tools. The content, meaning the actual bands, values and ratios, is left to secondary legislation that has not yet been made.</p>
 
 <h2>How the timetable was chosen</h2>
-<p>In a ${h.src('wales_statement', 'written statement of 15 May 2024')}, the Welsh Government reported that its second consultation on fairer council tax had drawn 1,676 responses and that the most supported option, chosen by 35 % of respondents, was a slower timetable with changes starting in 2028. It announced that it would follow that option and add five-yearly revaluations to the bill then before the Senedd, which became section 20 of the Act. The same statement mentioned that a transition fund had been considered, without committing to one.</p>
+<p>In a ${h.src('wales_statement', 'written statement of 15 May 2024')}, the Welsh Government reported that its second consultation on fairer council tax had drawn 1,676 responses and that the most supported option, chosen by 35% of respondents, was a slower timetable with changes starting in 2028. It announced that it would follow that option and add five-yearly revaluations to the bill then before the Senedd, which became section 20 of the Act. The same statement mentioned that a transition fund had been considered, without committing to one.</p>
 <p>The government's ${h.src('wales_reform', 'tax policy report of October 2025')} adds that preparations are underway, with property valuation work by the Valuation Office Agency, and that how the system is designed in detail will be a matter for the next government in Wales. That design and its figures are to come.</p>
 
 <h2>What is known, and what is not</h2>

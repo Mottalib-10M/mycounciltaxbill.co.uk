@@ -11,7 +11,7 @@ export default definePage({
   nav: 'Second homes',
   card: 'Double the bill in much of England, up to four times in Wales, and Scotland\'s new default.',
   title: 'Second Home Council Tax 2026/27: Premiums in Three Nations',
-  description: 'Second home council tax for 2026/27: the premium of up to 100 % in England and 300 % in Wales, Scotland\'s 100 % default, the exceptions, and the bill in pounds.',
+  description: 'Second home council tax for 2026/27: the premium of up to 100% in England and 300% in Wales, Scotland\'s 100% default, the exceptions, and the bill in pounds.',
   h1: 'Council tax on a second home',
   intro: 'A furnished home that is nobody\'s main residence now pays a council tax premium in most of Britain. The size of it depends on the nation and the council.',
   resume: (h) => {

@@ -38,7 +38,7 @@ const SPECS: Record<string, MiniSpec> = {
     inputs: [council('manchester'), bandIn(1, true)],
     run: (v) => { const c = C(v); const full = bill(c, v.band); const one = bill(c, v.band, { household: 'one' });
       return { head: ['You save a year', m(full.annual - one.annual)], rows: [['Bill for two adults', m2(full.annual)], ['Bill living alone', m2(one.annual)], ['Saving each month (10 payments)', m2((full.annual - one.annual) / 10)]],
-        note: c.nation === 'scotland' ? 'In Scotland the 25 % also comes off the water and waste water charges.' : undefined }; },
+        note: c.nation === 'scotland' ? 'In Scotland the 25% also comes off the water and waste water charges.' : undefined }; },
   },
   'band-from-value': {
     title: 'Which band a value falls in', cta: 'See what that band costs with your discounts', ctaPage: 'home',
@@ -58,15 +58,15 @@ const SPECS: Record<string, MiniSpec> = {
   },
   'second-home': {
     title: `Second home council tax, ${TY}`, cta: 'Compare with an empty home or a main home', ctaPage: 'home',
-    inputs: [council('cornwall'), bandIn(3, true), { id: 'premium', label: 'Premium your council charges', def: 100, unit: '%', max: 900, help: 'England up to 100 %, Wales up to 300 %' }],
+    inputs: [council('cornwall'), bandIn(3, true), { id: 'premium', label: 'Premium your council charges', def: 100, unit: '%', max: 900, help: 'England up to 100%, Wales up to 300%' }],
     run: (v) => { const c = C(v); const main = bill(c, v.band); const sec = bill(c, v.band, { occupancy: 'second', premium: v.premium / 100 });
-      return { head: ['Second home bill', m(sec.annual)], rows: [['As a main home (two adults)', m2(main.annual)], [`Premium applied (${Math.round(sec.premiumRate * 100)} %)`, m2(sec.premium)], ['Per instalment (10)', m2(sec.annual / 10)]], note: sec.premiumNote }; },
+      return { head: ['Second home bill', m(sec.annual)], rows: [['As a main home (two adults)', m2(main.annual)], [`Premium applied (${Math.round(sec.premiumRate * 100)}%)`, m2(sec.premium)], ['Per instalment (10)', m2(sec.annual / 10)]], note: sec.premiumNote }; },
   },
   empty: {
     title: 'Empty home premium by years empty', cta: 'Full bill for any kind of home', ctaPage: 'home',
     inputs: [council('liverpool'), bandIn(2, true), { id: 'years', label: 'Empty and unfurnished for', def: 6, unit: 'yrs', max: 100, decimals: 1 }],
     run: (v) => { const c = C(v); const e = bill(c, v.band, { occupancy: 'empty', emptyYears: v.years }); const main = bill(c, v.band);
-      return { head: ['Bill at the highest premium allowed', m(e.annual)], rows: [['Normal charge', m2(main.annual)], [`Premium (${Math.round(e.premiumRate * 100)} %)`, m2(e.premium)], ['Times the normal bill', `${(e.annual / main.annual).toFixed(1)} ×`]], note: e.premiumNote }; },
+      return { head: ['Bill at the highest premium allowed', m(e.annual)], rows: [['Normal charge', m2(main.annual)], [`Premium (${Math.round(e.premiumRate * 100)}%)`, m2(e.premium)], ['Times the normal bill', `${(e.annual / main.annual).toFixed(1)} ×`]], note: e.premiumNote }; },
   },
   disabled: {
     title: 'Disabled Band Reduction in pounds', cta: 'Add a discount for who lives there', ctaPage: 'home',
@@ -78,13 +78,13 @@ const SPECS: Record<string, MiniSpec> = {
     title: 'Student house: exempt, discounted or full bill', cta: 'Work out any other household', ctaPage: 'home',
     inputs: [council('nottingham'), bandIn(1, true), { id: 'others', label: 'Adults living there who are not students', def: 1, options: [{ value: '0', label: 'None' }, { value: '1', label: 'One' }, { value: '2', label: 'Two or more' }] }],
     run: (v) => { const c = C(v); const h: E.Household = v.others === 0 ? 'exempt' : v.others === 1 ? 'one' : 'two'; const r = bill(c, v.band, { household: h }); const full = bill(c, v.band);
-      return { head: [v.others === 0 ? 'Exempt: nothing to pay' : 'Bill for the household', m(r.annual)], rows: [['Full bill for the band', m2(full.annual)], ['Discount', v.others === 0 ? '100 %' : v.others === 1 ? '25 %' : 'none'], ['Paid by', v.others === 0 ? 'nobody' : 'the adults who are not students']] }; },
+      return { head: [v.others === 0 ? 'Exempt: nothing to pay' : 'Bill for the household', m(r.annual)], rows: [['Full bill for the band', m2(full.annual)], ['Discount', v.others === 0 ? '100%' : v.others === 1 ? '25%' : 'none'], ['Paid by', v.others === 0 ? 'nobody' : 'the adults who are not students']] }; },
   },
   disregards: {
     title: 'How many adults count, and the discount', cta: 'Full bill with this household', ctaPage: 'home',
     inputs: [council('sheffield'), bandIn(1, true), { id: 'adults', label: 'Adults aged 18 or over', def: 3, max: 20, decimals: 0 }, { id: 'disregarded', label: 'Of whom disregarded', def: 2, max: 20, decimals: 0, help: 'Students, apprentices, live-in carers, severely mentally impaired' }],
     run: (v) => { const c = C(v); const counted = Math.max(0, Math.round(v.adults) - Math.round(v.disregarded)); const h: E.Household = counted >= 2 ? 'two' : counted === 1 ? 'one' : 'none'; const r = bill(c, v.band, { household: h });
-      return { head: ['Bill for the year', m(r.annual)], rows: [['Adults who count', String(counted)], ['Discount', `${Math.round(r.discountRate * 100)} %`], ['Saving', m2(r.discount + r.waterDiscount)]], note: counted === 0 ? 'If everyone is a full-time student or severely mentally impaired, the home is exempt instead of 50 % off.' : undefined }; },
+      return { head: ['Bill for the year', m(r.annual)], rows: [['Adults who count', String(counted)], ['Discount', `${Math.round(r.discountRate * 100)}%`], ['Saving', m2(r.discount + r.waterDiscount)]], note: counted === 0 ? 'If everyone is a full-time student or severely mentally impaired, the home is exempt instead of 50% off.' : undefined }; },
   },
   instalments: {
     title: '10 or 12 instalments, to the penny', cta: 'Get the yearly bill for your home', ctaPage: 'home',
@@ -102,11 +102,11 @@ const SPECS: Record<string, MiniSpec> = {
     title: `How much the bill rose for ${TY}`, cta: 'Your 2026/27 bill with discounts', ctaPage: 'home',
     inputs: [council('birmingham'), bandIn(1, true)],
     run: (v) => { const c = C(v); const b = band(c, v.band); const ch = E.change(c); const now = E.bandCharge(c, b); const prev = c.bandDPrev ? c.bandDPrev * E.ratio(c.nation, b) : 0;
-      return { head: ['Rise this year', m(now - prev)], rows: [['2025/26', m2(prev)], ['2026/27', m2(now)], ['Change', ch ? `${(ch.rate * 100).toFixed(1)} %` : 'n/a']], note: 'Two adults, main home, before water charges in Scotland.' }; },
+      return { head: ['Rise this year', m(now - prev)], rows: [['2025/26', m2(prev)], ['2026/27', m2(now)], ['Change', ch ? `${(ch.rate * 100).toFixed(1)}%` : 'n/a']], note: 'Two adults, main home, before water charges in Scotland.' }; },
   },
   'rise-2027': {
     title: `Your bill in ${P.next.taxYear} at a rise you choose`, cta: `Your ${TY} bill with discounts`, ctaPage: 'home',
-    inputs: [council('leeds'), bandIn(2, true), { id: 'rise', label: 'Rise to test', def: Math.round(P.next.englandPrinciples.total * 10000) / 100, unit: '%', max: 30, decimals: 2, help: 'England: 4.99 % is the usual limit on the council’s own share' }],
+    inputs: [council('leeds'), bandIn(2, true), { id: 'rise', label: 'Rise to test', def: Math.round(P.next.englandPrinciples.total * 10000) / 100, unit: '%', max: 30, decimals: 2, help: 'England: 4.99% is the usual limit on the council’s own share' }],
     run: (v) => { const c = C(v); const now = bill(c, v.band).annual; const next = now * (1 + Math.max(0, v.rise) / 100);
       return { head: [`Estimate for ${P.next.taxYear}`, m2(next)], rows: [[`${TY} bill, two adults`, m2(now)], ['Extra a year', m(next - now)], ['Extra on each of 10 payments', m2((next - now) / 10)]],
         note: `Estimate, not the real ${P.next.taxYear} bill: it applies one rise to the whole ${TY} bill. Your council sets the real figure in February or March 2027.` }; },
@@ -124,10 +124,10 @@ const SPECS: Record<string, MiniSpec> = {
       return { head: [`Band ${E.letters('wales')[b]} today`, m2(a)], rows: [[`Band ${E.letters('wales')[nb]} at ${TY} rates`, m2(z)], ['Difference a year', `${z >= a ? '+' : '−'}${m(Math.abs(z - a))}`]], note: 'New bands and rates for 2028 have not been published; this only moves you within today’s nine bands.' }; },
   },
   annex: {
-    title: 'Annex used by family: the 50 % discount', cta: 'Bill for the main house', ctaPage: 'home',
+    title: 'Annex used by family: the 50% discount', cta: 'Bill for the main house', ctaPage: 'home',
     inputs: [council('wiltshire'), bandIn(0, true), { id: 'use', label: 'Who uses the annex', def: 0, options: [{ value: '0', label: 'A relative, as their own home' }, { value: '1', label: 'Part of the main home' }, { value: '2', label: 'A dependent relative aged 65+' }, { value: '3', label: 'Let to someone else' }] }],
     run: (v) => { const c = C(v); const full = bill(c, v.band); const u = Math.round(v.use); const due = u === 2 ? 0 : u === 3 ? full.annual : Math.round(full.annual * (1 - P.discounts.annexFamily) * 100) / 100;
-      return { head: ['Annex bill for the year', m(due)], rows: [['Full charge for its band', m2(full.annual)], ['Rule', u === 2 ? 'Exempt (class W)' : u === 3 ? 'No family discount' : '50 % family annex discount'], ['In Wales or Scotland', 'local rules differ']], note: c.nation === 'england' ? undefined : 'The 50 % annex discount is an English rule; this council is outside England, so check its own policy.' }; },
+      return { head: ['Annex bill for the year', m(due)], rows: [['Full charge for its band', m2(full.annual)], ['Rule', u === 2 ? 'Exempt (class W)' : u === 3 ? 'No family discount' : '50% family annex discount'], ['In Wales or Scotland', 'local rules differ']], note: c.nation === 'england' ? undefined : 'The 50% annex discount is an English rule; this council is outside England, so check its own policy.' }; },
   },
 };
 

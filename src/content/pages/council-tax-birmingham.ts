@@ -11,7 +11,7 @@ export default definePage({
   nav: 'Birmingham',
   card: 'Every band of Birmingham for 2026/27, with the single person discount and monthly payments.',
   title: 'Birmingham Council Tax 2026/27: Bands A to H and Your Bill',
-  description: 'Birmingham council tax 2026/27 for every band, from Band A to H, with the West Midlands police and fire shares, the 25 % discount and 10 or 12 monthly payments.',
+  description: 'Birmingham council tax 2026/27 for every band, from Band A to H, with the West Midlands police and fire shares, the 25% discount and 10 or 12 monthly payments.',
   h1: 'Birmingham council tax 2026/27',
   intro: 'What a home in Birmingham pays in council tax this year, band by band, and where each pound goes.',
   resume: (h) => {

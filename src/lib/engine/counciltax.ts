@@ -59,7 +59,7 @@ export interface BillInput {
   disabled?: boolean;
   /** Years a home has stood empty and unfurnished (England tiers at 1, 5 and 10 years). */
   emptyYears?: number;
-  /** Premium as a share of the normal charge (1 = +100 %). Undefined: the default of the nation. */
+  /** Premium as a share of the normal charge (1 = +100%). Undefined: the default of the nation. */
   premium?: number;
   instalments?: 10 | 12;
   /** Scotland: include water and waste water (false for a septic tank or private supply). */
@@ -85,7 +85,7 @@ export function maxPremium(n: Nation, occupancy: Occupancy, emptyYears = 0): num
     return m;
   }
   if (n === 'wales') return occupancy === 'empty' && emptyYears < P.premiums.wales.emptyFromYears ? 0 : P.premiums.wales.max;
-  // Scotland: national default 100 % from 1 April 2026; each council may set it above or below.
+  // Scotland: national default 100% from 1 April 2026; each council may set it above or below.
   return occupancy === 'empty' && emptyYears < P.premiums.scotland.emptyFromYears ? 0 : null;
 }
 /** Premium the calculator applies when the user has not typed one. */
@@ -135,8 +135,8 @@ export function bill(i: BillInput): Bill {
   const fr = `${P.bands[n].num[band]}/${P.bands[n].den}`;
   const chargedRatio = disabled ? (band > 0 ? `${P.bands[n].num[band - 1]}/${P.bands[n].den} (Band ${L[band - 1]})` : `${n === 'scotland' ? 200 : 5}/${P.bands[n].den}`) : fr;
   const lines: BillLine[] = [{ label: `Band ${disabled ? (band > 0 ? L[band - 1] : 'A reduced') : L[band]} charge`, amount: charge }];
-  if (discount) lines.push({ label: exempt ? 'Exempt: everyone is a full-time student or otherwise exempt' : discountRate === P.discounts.singlePerson ? 'Single person discount (25 %)' : 'Everyone disregarded (50 %)', amount: -discount });
-  if (premium) lines.push({ label: `${occupancy === 'second' ? 'Second home' : 'Empty home'} premium (${Math.round(premiumRate * 100)} %)`, amount: premium });
+  if (discount) lines.push({ label: exempt ? 'Exempt: everyone is a full-time student or otherwise exempt' : discountRate === P.discounts.singlePerson ? 'Single person discount (25%)' : 'Everyone disregarded (50%)', amount: -discount });
+  if (premium) lines.push({ label: `${occupancy === 'second' ? 'Second home' : 'Empty home'} premium (${Math.round(premiumRate * 100)}%)`, amount: premium });
   if (water) { lines.push({ label: 'Scottish Water: water', amount: water }, { label: 'Scottish Water: waste water', amount: sewerage }); if (waterDiscount) lines.push({ label: 'Same discount on water charges', amount: -waterDiscount }); }
   const scale = c.bandD ? councilTax / c.bandD : 0;
   const parts: BillLine[] = n === 'scotland' ? [{ label: c.name, amount: councilTax }] : ([
@@ -146,9 +146,9 @@ export function bill(i: BillInput): Bill {
     ['Police', c.parts.police], ['Fire and rescue', c.parts.fire], ['Combined authority', c.parts.combined],
   ] as Array<[string, number]>).filter(([, v]) => v > 0).map(([label, v]) => ({ label, amount: r2(v * scale) }));
   const premiumNote = occupancy === 'main' ? '' : n === 'england'
-    ? (occupancy === 'second' ? `England: up to ${Math.round(P.premiums.england.secondHomeMax * 100)} % from ${P.premiums.england.secondHomeFrom.slice(0, 4)}, only where your council has decided to charge it.` : 'England: up to 100 % after 1 year empty, 200 % after 5 years, 300 % after 10 years, if your council charges it.')
-    : n === 'wales' ? 'Wales: each council sets its own premium, from 0 to 300 %.' : 'Scotland: 100 % unless your council has set another rate from 1 April 2026.';
-  const rule = exempt ? 'Exempt dwelling: nothing to pay' : disabled ? `Disabled Band Reduction: charged at ${chargedRatio} of Band D` : discountRate ? `Band ${L[band]} at ${fr} of Band D, less ${Math.round(discountRate * 100)} %` : premiumRate ? `Band ${L[band]} at ${fr} of Band D, plus ${Math.round(premiumRate * 100)} %` : `Band ${L[band]} at ${fr} of Band D`;
+    ? (occupancy === 'second' ? `England: up to ${Math.round(P.premiums.england.secondHomeMax * 100)}% from ${P.premiums.england.secondHomeFrom.slice(0, 4)}, only where your council has decided to charge it.` : 'England: up to 100% after 1 year empty, 200% after 5 years, 300% after 10 years, if your council charges it.')
+    : n === 'wales' ? 'Wales: each council sets its own premium, from 0 to 300%.' : 'Scotland: 100% unless your council has set another rate from 1 April 2026.';
+  const rule = exempt ? 'Exempt dwelling: nothing to pay' : disabled ? `Disabled Band Reduction: charged at ${chargedRatio} of Band D` : discountRate ? `Band ${L[band]} at ${fr} of Band D, less ${Math.round(discountRate * 100)}%` : premiumRate ? `Band ${L[band]} at ${fr} of Band D, plus ${Math.round(premiumRate * 100)}%` : `Band ${L[band]} at ${fr} of Band D`;
   return {
     council: c, band: L[band], nation: n, bandCharge: charge, chargedRatio, disabledApplied: disabled,
     discountRate, discount, premiumRate, premium, premiumNote, councilTax, water, sewerage, waterDiscount,

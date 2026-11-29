@@ -139,3 +139,6 @@ footer [class*="bg-"] { background:transparent !important; }
   .clamp-more { display: inline-block; cursor: pointer; margin-top: 0.25rem; font-size: 0.875rem; font-weight: 600; color: var(--color-accent-700); text-decoration: underline; text-underline-offset: 3px; }
   .clamp-toggle:focus-visible ~ .clamp-more { outline: 2px solid #111827; outline-offset: 3px; }
 }
+/* En-têtes de tableau au téléphone (2026-11-29) : une colonne étroite empilait « SHARE / OF / BAND / D » sur 4 lignes.
+   Largeur minimale par colonne : l'en-tête tient sur une ou deux lignes, le tableau défile avec l'indice « Swipe sideways ». */
+@media (max-width:640px) { main .overflow-x-auto table thead th:not(:first-child) { min-width:8.5rem; } main .overflow-x-auto table td { overflow-wrap:normal; } main .overflow-x-auto table :is(th, td):first-child { white-space:nowrap; } }

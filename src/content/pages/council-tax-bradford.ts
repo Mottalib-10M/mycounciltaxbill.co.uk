@@ -11,7 +11,7 @@ export default definePage({
   nav: 'Bradford',
   card: 'Bradford bands for 2026/27, the council\'s finances behind the bill, the parish precepts and the premiums on empty homes.',
   title: 'Bradford Council Tax 2026/27: Band A to H and Finances',
-  description: 'Bradford council tax 2026/27 for each band, the 4.99 % rise in the council\'s share, its exceptional financial support, parish precepts and empty home premiums.',
+  description: 'Bradford council tax 2026/27 for each band, the 4.99% rise in the council\'s share, its exceptional financial support, parish precepts and empty home premiums.',
   h1: 'Bradford council tax 2026/27',
   intro: 'A district council still relying on government permission to borrow for day-to-day costs, a Bradford council tax rise at the usual limit this year, and charges that vary with the parish.',
   resume: (h) => {
