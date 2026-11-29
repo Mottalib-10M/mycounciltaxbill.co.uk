@@ -38,6 +38,7 @@ h1, h2, h3, h4 { hyphens: auto; overflow-wrap: break-word; }
   main :not(.overflow-x-auto) > table { display: block; }
   .tableau-defile { box-shadow: inset -14px 0 12px -12px rgb(0 0 0 / .3); }
   .tableau-defile.fin { box-shadow: none; }
+  .indice-defilement { margin: 0 0 .25rem; font-size: .8125rem; color: #475569; }
 }
 
 /* Aide d'un champ (RECETTE §10.3) : dans une rangée à deux champs, si le voisin de droite n'a pas
@@ -79,24 +80,19 @@ header nav[aria-label] .burger span, header nav[aria-label] .burger::before, hea
 header nav img { background:#fff; border-radius:8px; padding:2px; }
 header nav :is(#mobile-menu, .nav-dropdown-panel, [class*="absolute"], [class~="bg-white"]:not(nav)) { background:#fff !important; }
 header nav :is(#mobile-menu, .nav-dropdown-panel, [class*="absolute"], [class~="bg-white"]:not(nav)) :is(a, button, span, svg, p, li, summary) { color:#0F172A !important; }
-/* bandeau héros pleine largeur dans la couleur forte */
-main > div:has(> header > h1) { padding-top:0 !important; }
-main > div:first-child:not(:has(> header > h1)):has(~ div > header > h1) { background:#012169 !important; box-shadow:0 0 0 100vmax #012169; clip-path:inset(0 -100vmax); margin-top:0 !important; margin-bottom:0 !important; padding-top:10px !important; padding-bottom:2px !important; }
-main > div:first-child:not(:has(> header > h1)):has(~ div > header > h1) * { color:#fff !important; }
-main > div > header:has(> h1),
-main > div > header:has(> h1) ~ *:not(astro-island, style, script):not(:has(.rechner)):has(~ [data-outil], ~ astro-island > .rechner):not([data-outil] ~ *, astro-island:has(> .rechner) ~ *),
-main > div > :is([data-outil], astro-island:has(> .rechner)) { background:#012169 !important; box-shadow:0 0 0 100vmax #012169; clip-path:inset(0 -100vmax); margin-top:0 !important; margin-bottom:-1px !important; border:0 !important; }
-main > div > header:has(> h1) { padding:18px 0 16px !important; }
-main > div > astro-island:has(> .rechner) > .rechner { box-shadow:0 0 0 100vmax #012169; clip-path:inset(-2px -100vmax -34px -100vmax); margin-bottom:34px; }
-main > div > header:has(> h1) ~ *:not(astro-island, style, script):not(:has(.rechner)):has(~ [data-outil], ~ astro-island > .rechner):not([data-outil] ~ *, astro-island:has(> .rechner) ~ *) { padding-bottom:14px !important; }
-main > div > header:has(> h1) *:not([class*="bg-"]):not(main > div > header [class*="bg-"] *), main > div > header:has(> h1) ~ *:not(astro-island, style, script):not(:has(.rechner)):has(~ [data-outil], ~ astro-island > .rechner):not([data-outil] ~ *, astro-island:has(> .rechner) ~ *):not(a), main > div > header:has(> h1) ~ *:not(astro-island, style, script):not(:has(.rechner)):has(~ [data-outil], ~ astro-island > .rechner):not([data-outil] ~ *, astro-island:has(> .rechner) ~ *) :not(a, a *) { color:#fff !important; }
-main > div > header:has(> h1) h1 { color:#fff !important; letter-spacing:-0.02em; }
-main > div > header:has(> h1) a { text-decoration:underline; text-decoration-color:#C8102E; text-decoration-thickness:2px; text-underline-offset:4px; }
-main > div > header:has(> h1) ~ *:not(astro-island, style, script):not(:has(.rechner)):has(~ [data-outil], ~ astro-island > .rechner):not([data-outil] ~ *, astro-island:has(> .rechner) ~ *) a:not(#_v3) { color:#fff !important; background:transparent !important; text-decoration:underline; text-decoration-color:#C8102E; text-decoration-thickness:2px; text-underline-offset:4px; }
-main > div > header:has(> h1) ~ *:not(astro-island, style, script):not(:has(.rechner)):has(~ [data-outil], ~ astro-island > .rechner):not([data-outil] ~ *, astro-island:has(> .rechner) ~ *) a:has(> *):not(#_v3) { background:#fff !important; color:#0F172A !important; border:0 !important; border-left:5px solid #C8102E !important; border-radius:10px; text-decoration:none; }
-main > div > header:has(> h1) ~ *:not(astro-island, style, script):not(:has(.rechner)):has(~ [data-outil], ~ astro-island > .rechner):not([data-outil] ~ *, astro-island:has(> .rechner) ~ *) a:has(> *):not(#_v3) * { color:#0F172A !important; }
-main > div > :is([data-outil], astro-island:has(> .rechner)) { padding:4px 0 34px !important; margin-bottom:26px !important; }
-main > div > :is([data-outil], astro-island:has(> .rechner)) > :is(p,span,small,a,h2,h3,label) { color:#fff !important; }
+/* bandeau héros pleine largeur dans la couleur forte : UN seul conteneur (.bandeau) pour le fil d'Ariane, le titre, le chapeau et le simulateur
+   (2026-11-29 : les blocs peints un par un se touchaient = couture, et le H1 des pages de contenu, dans <article>, n'était pas peint) */
+main > div:has(> .bandeau, > article > .bandeau) { padding-top:0 !important; }
+.bandeau { background:#012169; box-shadow:0 0 0 100vmax #012169; clip-path:inset(0 -100vmax); padding:14px 0 34px; margin-bottom:26px; }
+.bandeau:not(:has([data-outil])) { padding-bottom:18px; }
+.bandeau > header { margin-bottom:12px; }
+.bandeau:not(:has([data-outil])) > header { margin-bottom:0; }
+.bandeau > header, .bandeau > header *:not([class*="bg-"]):not(.bandeau header [class*="bg-"] *) { color:#fff !important; }
+.bandeau h1 { color:#fff !important; letter-spacing:-0.02em; }
+.bandeau > header a { text-decoration:underline; text-decoration-color:#C8102E; text-decoration-thickness:2px; text-underline-offset:4px; }
+.bandeau > header nav[aria-label] { background:none !important; border-bottom:0 !important; }
+.bandeau > [data-outil] { margin-bottom:0 !important; }
+.bandeau > [data-outil] > :is(p,span,small,a,h2,h3,label) { color:#fff !important; }
 main [data-outil] astro-island > div:first-child, main [data-outil] > div:not(astro-island):first-child, main astro-island > .rechner { border-top:6px solid #C8102E !important; border-radius:14px; background:#fff; color:#0F172A; }
 /* boutons pleins de la 2e couleur */
 nav[data-profils] p { color:#fff !important; }
@@ -132,3 +128,14 @@ footer { background:#00123A !important; border-top:5px solid #C8102E !important;
 footer, footer * { color:#E5E7EB !important; border-color:rgba(255,255,255,.18) !important; }
 footer a:hover { color:#fff !important; }
 footer [class*="bg-"] { background:transparent !important; }
+
+/* Chapeau replié (RECETTE §26, Clamp.astro) : règles absentes jusqu'au 2026-11-29, le texte entier et la case à cocher s'affichaient (check-premier-ecran). */
+@layer components {
+  .clamp { position: relative; }
+  .clamp-rest { display: none; }
+  .clamp-toggle { position: absolute; width: 1px; height: 1px; opacity: 0; }
+  .clamp-toggle:checked ~ p .clamp-rest { display: inline; }
+  .clamp-toggle:checked ~ .clamp-more { display: none; }
+  .clamp-more { display: inline-block; cursor: pointer; margin-top: 0.25rem; font-size: 0.875rem; font-weight: 600; color: var(--color-accent-700); text-decoration: underline; text-underline-offset: 3px; }
+  .clamp-toggle:focus-visible ~ .clamp-more { outline: 2px solid #111827; outline-offset: 3px; }
+}

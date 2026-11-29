@@ -1,0 +1,14 @@
+---
+/** Fil d'Ariane, posé DANS le bandeau du titre (un seul conteneur, en clair sur le fond de la charte). */
+import { t } from '../i18n/ui';
+import { route, type Locale } from '../i18n/routes';
+interface Props { items: Array<{ label: string; href?: string }>; lang: Locale }
+const { items, lang } = Astro.props;
+const ui = t(lang);
+---
+{items.length > 0 && <nav aria-label={ui.breadcrumbLabel} class="mb-2">
+  <ol class="flex flex-wrap items-center gap-1 text-sm">
+    <li><a href={route('home', lang)} class="hover:underline">{ui.breadcrumbHome}</a></li>
+    {items.map((item) => (<li class="flex items-center gap-1"><span aria-hidden="true">/</span>{item.href ? <a href={item.href} class="hover:underline">{item.label}</a> : <span aria-current="page">{item.label}</span>}</li>))}
+  </ol>
+</nav>}

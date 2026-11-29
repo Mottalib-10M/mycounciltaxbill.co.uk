@@ -25,7 +25,7 @@ export default definePage({
   ],
   body: (h) => {
     const B = h.P.bands;
-    const rowsEW = B.wales.letters.map((l, i) => [`Band ${l}`, B.england.ranges[i] ?? 'none', B.wales.ranges[i], `${B.england.num[i]}/9`]);
+    const rowsEW = B.wales.letters.map((l, i) => [`Band ${l}`, B.england.ranges[i] ?? 'none', B.wales.ranges[i], `${B.wales.num[i]}/9`]);
     const rowsS = B.scotland.letters.map((l, i) => [`Band ${l}`, B.scotland.ranges[i], `${B.scotland.num[i]}/360`, h.pc(B.scotland.num[i] / 360, 1)]);
     const pick = ['sunderland', 'surrey-heath', 'swansea', 'aberdeenshire'];
     const rowsCost = pick.map((id) => { const c = h.c(id); const L = h.E.letters(c.nation); return [h.ca(id), h.m2(h.E.bandCharge(c, 0)), h.m2(h.E.bandCharge(c, 3)), h.m2(h.E.bandCharge(c, L.length - 1)), `Band ${L[L.length - 1]}`]; });

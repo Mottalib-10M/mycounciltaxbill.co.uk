@@ -1,4 +1,5 @@
 ---
+import Crumbs from './Crumbs.astro';
 /**
  * Renders a page of `src/content/pages/`. Order (RECETTE §5, §9.3, §21): H1 and standfirst, the folded
  * citable block, the tool (first screen on a tool page), then the body. A reading page (no main tool)
@@ -37,17 +38,21 @@ const reading = false;
 ---
 <PageLayout title={page.title} description={page.description} lang={lang} jsonLd={jsonLd} faqs={faqs} related={related} sources={sources} breadcrumbs={[{ label: page.nav }]} dateEnHaut={reading}>
   <article>
+    <div class="bandeau">
     <header class="mb-3">
+      <Crumbs items={[{ label: page.nav }]} lang={lang} />
       <p class="kicker">{groupLabel(page.group)}</p>
       <h1 class="mt-1 text-[1.75rem] font-bold text-navy-900 max-sm:leading-tight sm:text-3xl md:text-4xl">{page.h1}</h1>
       <p class="mt-2 text-base text-navy-700 sm:text-lg">{page.intro}</p>
     </header>
-    {/* Tool page: the calculator comes straight after the title so its first field sits on the first
-         screen (check-premier-ecran); the citable block follows it. Reading page: block first. */}
-    {!page.tool && <Clamp text={page.resume(h)} id={`clamp-${page.id}`} class="mb-3" />}
+    {/* Tool page: the calculator comes straight after the title, in the same band, so its first field sits on
+         the first screen (check-premier-ecran); the citable block follows it. */}
     {page.tool && <div data-outil class="mb-4"><Tool tool={page.tool} primary={true} /></div>}
-    {page.tool && <Clamp text={page.resume(h)} id={`clamp-${page.id}`} class="mb-3" />}
-    {page.mini && <div class="mb-4"><Tool tool={page.mini} idPrefix="g" /></div>}
+    </div>
+    {/* Without a main tool, the mini calculator comes before the citable block (first field on the first phone screen). */}
+    {page.mini && !page.tool && <div class="mb-4"><Tool tool={page.mini} idPrefix="g" /></div>}
+    <Clamp text={page.resume(h)} id={`clamp-${page.id}`} class="mb-3" />
+    {page.mini && page.tool && <div class="mb-4"><Tool tool={page.mini} idPrefix="g" /></div>}
     <p class="mb-8 text-sm text-navy-600">{ui.reviewedBy} <a href={route('about', lang)} class="underline hover:text-navy-900">{AUTHOR_NAME}</a> · <a href={route('editorial', lang)} class="underline hover:text-navy-900">{ui.editorialPolicy}</a> · <a href={route('method', lang)} class="underline hover:text-navy-900">{label('method', lang)}</a></p>
     <div class="prose prose-slate max-w-none">
       {chunks.map((c, i) => c.html !== undefined ? <Fragment set:html={c.html} /> : <div class="not-prose"><Tool tool={c.tool!} idPrefix={`s${i}`} /></div>)}

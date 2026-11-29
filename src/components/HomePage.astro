@@ -44,15 +44,17 @@ const groups = GROUPS_ORDER.filter((g) => g !== 'councils' && g !== 'regions').m
 const regions = PAGES.filter((p) => p.group === 'regions'), councils = PAGES.filter((p) => p.group === 'councils');
 ---
 <PageLayout title="Council Tax Calculator 2026/27: Real Bill for 350 Councils" description="Council tax calculator for 2026/27: the real bill for 350 councils in England, Wales and Scotland, band by band, with discounts, exemptions and premiums." lang={lang} jsonLd={jsonLd} faqs={faqs}>
+  <div class="bandeau">
   <header class="mb-3">
     <h1 class="text-[1.75rem] font-bold text-navy-900 max-sm:leading-tight sm:text-3xl md:text-4xl">Council tax calculator 2026/27: the bill you will actually get</h1>
     <p class="mt-2 text-base text-navy-700 sm:text-lg">Pick a council and a band, say who lives in the home. The calculator applies the {P.taxYear} charge and every national rule, and gives the yearly bill and each instalment.</p>
   </header>
   <div data-outil class="mb-4"><Tool tool={{ kind: 'ct', props: { council: 'leeds', band: 2 } }} primary={true} /></div>
+  </div>
   <p class="mb-8 text-sm text-navy-600">Tables of {displayDate('2026-03-25', 'en-GB')}, checked on <time datetime={LAST_UPDATED}>{displayDate(LAST_UPDATED, 'en-GB')}</time> · {AUTHOR_NAME} · <a href={route('method', lang)} class="underline hover:text-navy-900">How the bill is worked out</a> · <a href={route('about', lang)} class="underline hover:text-navy-900">About this site</a></p>
 
   <div class="prose prose-slate max-w-none">
-    <p>This site does better than the first Google result, GOV.UK's page on council tax bands, which sends you to your council without giving any amount, because it works out the real {P.taxYear} bill of a home in each of the {C.length} councils of England, Wales and Scotland, band by band, with the single person discount, exemptions, the Disabled Band Reduction, the premiums on second and empty homes and Scottish Water, from the official tables published in March 2026. Councils publish one table each. The government publishes Band D for everyone. Neither tells a household what it will pay once its own situation is taken into account; that is the gap the calculator fills, for a family, a person living alone, a student house or the owner of a holiday cottage alike.</p>
+    <p>This site goes further than GOV.UK's page on council tax bands, which sends you to your council without giving any amount, because it works out the real {P.taxYear} bill of a home in each of the {C.length} councils of England, Wales and Scotland, band by band, with the single person discount, exemptions, the Disabled Band Reduction, the premiums on second and empty homes and Scottish Water, from the official tables published in March 2026. Councils publish one table each. The government publishes Band D for everyone. Neither tells a household what it will pay once its own situation is taken into account; that is the gap the calculator fills, for a family, a person living alone, a student house or the owner of a holiday cottage alike.</p>
 
     <h2>A council tax bill in four steps</h2>
     <p>Every council tax bill in Britain is built the same way, whatever the council. The calculator follows the same order as the council's billing system, so that each line can be checked against the notice that arrives in March.</p>
