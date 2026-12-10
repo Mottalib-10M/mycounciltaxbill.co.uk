@@ -12,7 +12,7 @@ import Tool from './Tool.astro';
 import { route, ROUTES } from '../i18n/routes';
 import { label, groupLabel } from '../i18n/nav';
 import { t } from '../i18n/ui';
-import { pageById } from '../lib/guides';
+import { pageById, pageDates } from '../lib/guides';
 import { helpers } from '../lib/helpers';
 import { P } from '../lib/engine/params';
 import { articleSchema, faqSchema, breadcrumbSchema, webPageSchema, webApplicationSchema } from '../lib/seo';
@@ -26,8 +26,9 @@ const path = route(page.id, lang);
 const h = helpers(true);
 const faqs = page.faqs(h);
 const parts = page.body(h).split(/<!--tool:([a-z0-9:-]+)(?:\|(\{.*?\}))?-->/);
-const jsonLd = [articleSchema({ title: page.h1, description: page.description, path, lang }), webPageSchema({ name: page.h1, description: page.description, path, lang }), breadcrumbSchema([{ name: ui.breadcrumbHome, path: route('home', lang) }, { name: page.nav, path }])];
-if (page.tool) jsonLd.push(webApplicationSchema({ name: page.h1, description: page.description, path, lang }));
+const dates = pageDates(page);
+const jsonLd = [articleSchema({ title: page.h1, description: page.description, path, lang, ...dates }), webPageSchema({ name: page.h1, description: page.description, path, lang, ...dates }), breadcrumbSchema([{ name: ui.breadcrumbHome, path: route('home', lang) }, { name: page.nav, path }])];
+if (page.tool) jsonLd.push(webApplicationSchema({ name: page.h1, description: page.description, path, lang, updated: dates.updated }));
 if (faqs.length) jsonLd.push(faqSchema(faqs, lang));
 const related = page.related.filter((id) => ROUTES.some((r) => r.id === id)).map((id) => ({ href: route(id, lang), name: label(id, lang), description: pageById(id)?.card ?? (id === 'home' ? 'The 2026/27 bill for any council, band and household.' : '') }));
 const sources = page.sources.map((k) => ({ name: P.sources[k].label.en, url: P.sources[k].url }));
@@ -36,7 +37,7 @@ for (let i = 0; i < parts.length; i += 3) { chunks.push({ html: parts[i] }); if 
 // Every page opens on a calculator within its first 250 words (tool or mini): no date above it (§8.4).
 const reading = false;
 ---
-<PageLayout title={page.title} description={page.description} lang={lang} jsonLd={jsonLd} faqs={faqs} related={related} sources={sources} breadcrumbs={[{ label: page.nav }]} dateEnHaut={reading}>
+<PageLayout title={page.title} description={page.description} lang={lang} jsonLd={jsonLd} faqs={faqs} related={related} sources={sources} breadcrumbs={[{ label: page.nav }]} dateEnHaut={reading} updated={dates.updated}>
   <article>
     <div class="bandeau">
     <header class="mb-3">

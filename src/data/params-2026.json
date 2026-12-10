@@ -586,6 +586,42 @@
       "label": {
         "en": "HM Treasury, High Value Council Tax Surcharge factsheet (updated 28 October 2026)"
       }
+    },
+    "wales_reval_order_2026": {
+      "url": "https://www.gov.wales/written-statement-laying-council-tax-revaluation-year-amendment-wales-order-2026",
+      "label": {
+        "en": "Welsh Government, Written statement: laying of the Council Tax (Revaluation Year) (Amendment) (Wales) Order 2026 (24 November 2026)"
+      }
+    },
+    "wales_prov_2728": {
+      "url": "https://www.gov.wales/written-statement-provisional-local-government-settlement-2027-28",
+      "label": {
+        "en": "Welsh Government, Written statement: provisional local government settlement 2027-28 (1 December 2026)"
+      }
+    },
+    "scot_budget_2728": {
+      "url": "https://www.gov.scot/publications/scottish-budget-2027-to-2028/",
+      "label": {
+        "en": "Scottish Government, Scottish Budget 2027 to 2028 (3 December 2026)"
+      }
+    },
+    "scot_budget_2728_bands": {
+      "url": "https://www.gov.scot/publications/scottish-budget-2027-to-2028/pages/2/",
+      "label": {
+        "en": "Scottish Government, Scottish Budget 2027 to 2028: new council tax Bands I and J (3 December 2026)"
+      }
+    },
+    "lgf_policy_2728": {
+      "url": "https://www.gov.uk/government/publications/local-government-finance-policy-statement-2027-to-2028/local-government-finance-policy-statement-2027-to-2028",
+      "label": {
+        "en": "MHCLG, Local government finance policy statement 2027 to 2028 (26 November 2026)"
+      }
+    },
+    "edinburgh_second": {
+      "url": "https://www.edinburgh.gov.uk/council-tax/second-home-council-tax",
+      "label": {
+        "en": "City of Edinburgh Council, Second home Council Tax"
+      }
     }
   },
   "localPremiums": {
@@ -601,7 +637,7 @@
     "taxYear": "2027/28",
     "taxYearLong": "1 April 2027 to 31 March 2028",
     "start": "2027-04-01",
-    "retrieved_at": "2026-11-21",
+    "retrieved_at": "2026-12-10",
     "englandPrinciples": {
       "core": 0.0299,
       "asc": 0.02,
@@ -648,9 +684,33 @@
       "indexFrom": "2029-30"
     },
     "scotNewBands": {
-      "from": "by April 2028",
-      "over": 1000000
+      "from": "1 April 2028",
+      "over": 1000000,
+      "bill": "2026-11-18",
+      "valuationDate": "1 April 2026",
+      "bands": [
+        [
+          "Band I",
+          "£1m to £2m"
+        ],
+        [
+          "Band J",
+          "over £2m"
+        ]
+      ]
     },
-    "englandFinal": "2026-02-09"
+    "englandFinal": "2026-02-09",
+    "englandPolicyStatement": "2026-11-26",
+    "walesProvisional": "2026-12-01",
+    "walesProvisionalAvg": 0.028,
+    "walesProvisionalFloor": 0.025,
+    "scotBudget": "2026-12-03",
+    "scotRevalFunding": 3000000,
+    "walesReval": {
+      "inLaw": "1 April 2028",
+      "proposed": "1 April 2032",
+      "orderLaid": "2026-11-24",
+      "status": "draft Order laid, subject to Senedd approval (debate announced for December 2026); not approved on 2026-12-10"
+    }
   }
 }

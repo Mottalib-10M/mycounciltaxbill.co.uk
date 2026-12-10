@@ -23,6 +23,9 @@ export interface PageDef {
   mini?: ToolDef;
   related: string[];
   sources: SourceKey[];
+  /** ISO dates of first publication and of the last real change of THIS page (MASTERFACTORY IV.8.2). Default: PAGE_DATE_DEFAULT. */
+  published?: string;
+  updated?: string;
   slug: string;
   nav: string;
   card: string;

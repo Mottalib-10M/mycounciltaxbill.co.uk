@@ -33,7 +33,7 @@ export default definePage({
 <h2>The value ranges of the council tax bands</h2>
 <p>A band is a bracket of values, set in law and the same for every council of the nation. In England and Wales they are fixed by section 5 of the Local Government Finance Act 1992 (${h.src('leg_lgfa_ratios', 'section 5 of the 1992 Act')}); the Valuation Office explains how it places a home in its band (${h.src('gov_bands', 'GOV.UK, how bands are assessed')}).</p>
 ${h.table(['Band', `England, value on ${B.england.valuationDate}`, `Wales, value on ${B.wales.valuationDate}`, 'Share of Band D'], rowsEW, 'Band I exists only in Wales.', ['l', 'l', 'l', 'l'])}
-<p>The Welsh brackets are higher because they use prices twelve years later. They are not a guide to a Welsh home's value today either: they too are frozen, and the ${h.a('wales-council-tax-revaluation', 'Welsh revaluation')} planned for 2028 will set new ones.</p>
+<p>The Welsh brackets are higher because they use prices twelve years later. They are not a guide to a Welsh home's value today either: they too are frozen, and the ${h.a('wales-council-tax-revaluation', 'Welsh revaluation')}, set for 2028 in law and proposed for 2032 in a draft Order of November 2026, will set new ones.</p>
 
 <h2>Scotland's own ratios</h2>
 <p>Scotland uses the same 1991 date as England but lower brackets, because house prices there were lower in 1991. Since ${B.scotland.ratioChange}, the four upper bands pay more than the English fractions (${h.src('leg_scot_ratios', 'Council Tax (Substitution of Proportion) (Scotland) Order 2016')}):</p>

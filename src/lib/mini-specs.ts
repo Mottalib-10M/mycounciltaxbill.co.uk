@@ -121,7 +121,7 @@ const SPECS: Record<string, MiniSpec> = {
     title: `Welsh bill, bands A to I, ${TY}`, cta: 'Full Welsh bill with premiums', ctaPage: 'home',
     inputs: [{ id: 'council', label: 'Welsh council', def: councilIndex('cardiff'), options: optsFor('wales') }, bandIn(3, true), { id: 'shift', label: 'If revaluation moved you', def: 1, options: [{ value: '-1', label: 'One band down' }, { value: '0', label: 'No change' }, { value: '1', label: 'One band up' }] }],
     run: (v) => { const c = C(v); const b = band(c, v.band); const nb = Math.max(0, Math.min(8, b + Math.round(v.shift))); const a = E.bandCharge(c, b), z = E.bandCharge(c, nb);
-      return { head: [`Band ${E.letters('wales')[b]} today`, m2(a)], rows: [[`Band ${E.letters('wales')[nb]} at ${TY} rates`, m2(z)], ['Difference a year', `${z >= a ? '+' : '−'}${m(Math.abs(z - a))}`]], note: 'New bands and rates for 2028 have not been published; this only moves you within today’s nine bands.' }; },
+      return { head: [`Band ${E.letters('wales')[b]} today`, m2(a)], rows: [[`Band ${E.letters('wales')[nb]} at ${TY} rates`, m2(z)], ['Difference a year', `${z >= a ? '+' : '−'}${m(Math.abs(z - a))}`]], note: 'New bands and rates after the revaluation have not been published; this only moves you within today’s nine bands.' }; },
   },
   annex: {
     title: 'Annex used by family: the 50% discount', cta: 'Bill for the main house', ctaPage: 'home',

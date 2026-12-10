@@ -6,7 +6,8 @@ export default definePage({
   order: 200,
   tool: { kind: 'ct', props: { council: 'cardiff', band: 3 } },
   related: ['region-wales', 'wales-council-tax-revaluation', 'second-home-council-tax', 'check-council-tax-band'],
-  sources: ['leg_wales_fire', 'wales_levels', 'wales_reform', 'wales_premiums', 'gov_bands', 'voa_check'],
+  sources: ['leg_wales_fire', 'wales_levels', 'wales_reform', 'wales_reval_order_2026', 'wales_premiums', 'gov_bands', 'voa_check'],
+  updated: '2026-12-10',
   slug: 'cardiff-council-tax',
   nav: 'Cardiff',
   card: 'Cardiff bands A to I for 2026/27, the police and community council shares, Welsh premiums and the 2028 revaluation.',
@@ -18,7 +19,7 @@ export default definePage({
     const c = h.c('cardiff'); const ch = h.E.change(c)!; const p = c.parts;
     const W = h.E.inNation('wales'); const r = h.E.rankIn(c, W);
     const d = h.E.bill({ council: 'cardiff', band: 3 });
-    return `Cardiff Council's Band D council tax for ${h.P.taxYear} is ${h.m2(c.bandD)}, up ${h.pc(ch.rate, 1)} from ${h.m2(c.bandDPrev!)}, which puts the city ${r.of - r.rank + 1 === 1 ? 'lowest' : `${r.of - r.rank + 1} from the bottom`} of the ${r.of} Welsh councils and ${h.m(h.P.averages.wales.bandD - c.bandD)} under the Welsh average of ${h.m2(h.P.averages.wales.bandD)}. The total has three parts at Band D: ${h.m2(p.council)} for the council, ${h.m2(p.police)} for the South Wales Police and Crime Commissioner and an average of ${h.m2(p.parish)} for community councils. Two adults in Band D pay ${h.m2(d.first)} in the first month and ${h.m2(d.regular)} in each of the nine that follow. Bands in Wales run from A to I and rest on values at ${h.P.bands.wales.valuationDate}; Band I, the ninth, pays ${h.P.bands.wales.num[8]}/${h.P.bands.wales.den} of Band D, or ${h.m2(h.E.bandCharge(c, 8))} in Cardiff. Every home will be revalued for April 2028 and the new bands are to come.`;
+    return `Cardiff Council's Band D council tax for ${h.P.taxYear} is ${h.m2(c.bandD)}, up ${h.pc(ch.rate, 1)} from ${h.m2(c.bandDPrev!)}, which puts the city ${r.of - r.rank + 1 === 1 ? 'lowest' : `${r.of - r.rank + 1} from the bottom`} of the ${r.of} Welsh councils and ${h.m(h.P.averages.wales.bandD - c.bandD)} under the Welsh average of ${h.m2(h.P.averages.wales.bandD)}. The total has three parts at Band D: ${h.m2(p.council)} for the council, ${h.m2(p.police)} for the South Wales Police and Crime Commissioner and an average of ${h.m2(p.parish)} for community councils. Two adults in Band D pay ${h.m2(d.first)} in the first month and ${h.m2(d.regular)} in each of the nine that follow. Bands in Wales run from A to I and rest on values at ${h.P.bands.wales.valuationDate}; Band I, the ninth, pays ${h.P.bands.wales.num[8]}/${h.P.bands.wales.den} of Band D, or ${h.m2(h.E.bandCharge(c, 8))} in Cardiff. The law sets a revaluation of every home for April 2028, but a draft Order laid on ${h.date(h.P.next.walesReval.orderLaid)} would move it to ${h.P.next.walesReval.proposed} if the Senedd approves it; the new bands are to come.`;
   },
   faqs: (h) => {
     const c = h.c('cardiff');
@@ -51,7 +52,7 @@ ${h.table(['Council', 'Band C', 'Band D', 'Police at D', 'Change on 2025/26'], r
 <p>Welsh councils may charge a premium of up to ${h.pc(h.P.premiums.wales.max)} on second homes and on homes empty for a year or more, under the ${h.src('wales_premiums', 'Welsh Government premiums guidance')}. Each council chooses its own rate and can set different rates for different lengths of time empty. Check Cardiff Council's rate for ${h.P.taxYear} before relying on a figure, then type it into the calculator; the ${h.a('second-home-council-tax', 'second home guide')} explains the exceptions, such as homes on the market or awaiting probate.</p>
 
 <h2>The 2028 revaluation</h2>
-<p>Every home in Wales is to be revalued, with new bands taking effect in April 2028, and then every five years, as set out in the ${h.src('wales_reform', 'Welsh Tax Policy Report 2025')}. Some Cardiff homes will move up a band and others down; the new bands, their value ranges and their ratios are still to come. Until then, the current band on the ${h.src('voa_check', 'GOV.UK search')} is the one used for your bill, and the ${h.a('wales-council-tax-revaluation', 'revaluation guide')} follows each step of the reform.</p>
+<p>The Local Government Finance (Wales) Act 2024 sets a revaluation of every home in Wales, with new bands taking effect in April 2028, and then every five years, as set out in the ${h.src('wales_reform', 'Welsh Tax Policy Report 2025')}. On ${h.date(h.P.next.walesReval.orderLaid)} the Welsh Government laid a draft Order that would move that date to ${h.P.next.walesReval.proposed}, subject to approval by the Senedd, which is due to debate it in December 2026 (${h.src('wales_reval_order_2026', 'written statement of 24 November 2026')}). Some Cardiff homes will move up a band and others down; the new bands, their value ranges and their ratios are still to come. Until then, the current band on the ${h.src('voa_check', 'GOV.UK search')} is the one used for your bill, and the ${h.a('wales-council-tax-revaluation', 'revaluation guide')} follows each step of the reform.</p>
 `;
   },
 });

@@ -9,7 +9,7 @@ import { route } from '../i18n/routes';
 import { PAGES } from '../lib/guides';
 import { groupLabel, GROUPS_ORDER } from '../i18n/nav';
 import { helpers } from '../lib/helpers';
-import { LAST_UPDATED, AUTHOR_NAME } from '../data/site-config';
+import { HOME_DATES, AUTHOR_NAME } from '../data/site-config';
 import { displayDate } from '../lib/format';
 import { faqSchema, webApplicationSchema, websiteSchema, organizationSchema } from '../lib/seo';
 const lang = 'en';
@@ -39,11 +39,11 @@ const faqs = [
   { q: 'When will council tax for 2027/28 be published?', a: `Each council votes its 2027/28 charge at its budget meeting in February or early March 2027 and sends the bill before ${h.date(P.next.start)}. In England the rise limits are already set at 4.99% for councils with social care duties, and the provisional settlement is expected in December 2026. Wales and Scotland publish their settlements first, then councils set their rates. This calculator keeps the 2026/27 bills until then.` },
   { q: 'Does council tax depend on income?', a: 'Not directly. The bill depends on the band of the home and on who lives there. Households on a low income can apply to their council for Council Tax Reduction, a local scheme in England and national schemes in Wales and Scotland, which reduces what remains after every other discount. Pensioners on Pension Credit can often have the whole bill covered.' },
 ];
-const jsonLd = [webApplicationSchema({ name: 'Council tax calculator 2026/27', description: 'The real 2026/27 council tax bill for 350 councils, with discounts and premiums.', path: route('home', lang), lang }), websiteSchema(lang), organizationSchema(lang), faqSchema(faqs, lang)];
+const jsonLd = [webApplicationSchema({ name: 'Council tax calculator 2026/27', description: 'The real 2026/27 council tax bill for 350 councils, with discounts and premiums.', path: route('home', lang), lang, updated: HOME_DATES.updated }), websiteSchema(lang), organizationSchema(lang), faqSchema(faqs, lang)];
 const groups = GROUPS_ORDER.filter((g) => g !== 'councils' && g !== 'regions').map((g) => ({ g, pages: PAGES.filter((p) => p.group === g) }));
 const regions = PAGES.filter((p) => p.group === 'regions'), councils = PAGES.filter((p) => p.group === 'councils');
 ---
-<PageLayout title="Council Tax Calculator 2026/27: Real Bill for 350 Councils" description="Council tax calculator for 2026/27: the real bill for 350 councils in England, Wales and Scotland, band by band, with discounts, exemptions and premiums." lang={lang} jsonLd={jsonLd} faqs={faqs}>
+<PageLayout title="Council Tax Calculator 2026/27: Real Bill for 350 Councils" description="Council tax calculator for 2026/27: the real bill for 350 councils in England, Wales and Scotland, band by band, with discounts, exemptions and premiums." lang={lang} jsonLd={jsonLd} faqs={faqs} updated={HOME_DATES.updated}>
   <div class="bandeau">
   <header class="mb-3">
     <h1 class="text-[1.75rem] font-bold text-navy-900 max-sm:leading-tight sm:text-3xl md:text-4xl">Council tax calculator 2026/27: the bill you will actually get</h1>
@@ -51,7 +51,7 @@ const regions = PAGES.filter((p) => p.group === 'regions'), councils = PAGES.fil
   </header>
   <div data-outil class="mb-4"><Tool tool={{ kind: 'ct', props: { council: 'leeds', band: 2 } }} primary={true} /></div>
   </div>
-  <p class="mb-8 text-sm text-navy-600">Tables of {displayDate('2026-03-25', 'en-GB')}, checked on <time datetime={LAST_UPDATED}>{displayDate(LAST_UPDATED, 'en-GB')}</time> · {AUTHOR_NAME} · <a href={route('method', lang)} class="underline hover:text-navy-900">How the bill is worked out</a> · <a href={route('about', lang)} class="underline hover:text-navy-900">About this site</a></p>
+  <p class="mb-8 text-sm text-navy-600">Tables of {displayDate('2026-03-25', 'en-GB')}, checked on <time datetime={HOME_DATES.updated}>{displayDate(HOME_DATES.updated, 'en-GB')}</time> · {AUTHOR_NAME} · <a href={route('method', lang)} class="underline hover:text-navy-900">How the bill is worked out</a> · <a href={route('about', lang)} class="underline hover:text-navy-900">About this site</a></p>
 
   <div class="prose prose-slate max-w-none">
     <p>This site goes further than GOV.UK's page on council tax bands, which sends you to your council without giving any amount, because it works out the real {P.taxYear} bill of a home in each of the {C.length} councils of England, Wales and Scotland, band by band, with the single person discount, exemptions, the Disabled Band Reduction, the premiums on second and empty homes and Scottish Water, from the official tables published in March 2026. Councils publish one table each. The government publishes Band D for everyone. Neither tells a household what it will pay once its own situation is taken into account; that is the gap the calculator fills, for a family, a person living alone, a student house or the owner of a holiday cottage alike.</p>
@@ -84,7 +84,7 @@ const regions = PAGES.filter((p) => p.group === 'regions'), councils = PAGES.fil
   <div class="prose prose-slate max-w-none">
     <h2>Three nations, three sets of rules</h2>
     <p><strong>England</strong> has {eng.length} billing authorities. Most of the country outside the big cities has two tiers: a county council and a district council, with the district collecting the whole bill. Each year Parliament sets the rise above which a council needs a local referendum, {pc(P.referendum.england.total, 2)} for councils with social care for {P.taxYear}, and seven councils were allowed more. The average Band D rose by {pc(P.averages.england.change, 2)} to {m2(P.averages.england.bandD)}. The <Fragment set:html={h.a('council-tax-increase-2026', 'increase page')} /> lists the largest and smallest rises.</p>
-    <p><strong>Wales</strong> has {wal.length} councils and nine bands, the extra Band I for the most valuable homes, based on values of April 2003. Bills include a community council precept in most areas and the police precept. Wales will revalue every home again from April 2028, the first revaluation in Britain since its own in 2005: the <Fragment set:html={h.a('wales-council-tax-revaluation', 'revaluation page')} /> explains what is known so far, and what is still to come.</p>
+    <p><strong>Wales</strong> has {wal.length} councils and nine bands, the extra Band I for the most valuable homes, based on values of April 2003. Bills include a community council precept in most areas and the police precept. The law sets a revaluation of every home for April 2028, the first in Britain since Wales's own in 2005, but a draft Order laid in November 2026 would delay it to 1 April 2032 if the Senedd approves it: the <Fragment set:html={h.a('wales-council-tax-revaluation', 'revaluation page')} /> explains what is known so far, and what is still to come.</p>
     <p><strong>Scotland</strong> has {sco.length} councils, with bands based on 1991 values but on lower brackets than England, and steeper ratios for Bands E to H since 2017. Every Scottish bill also carries Scottish Water's charges: in Glasgow a Band C home pays {m2(glas.councilTax)} of council tax and {m2(glas.water + glas.sewerage)} for water and waste water, {m2(glas.annual)} in total. The <Fragment set:html={h.a('scotland-council-tax', 'Scotland page')} /> covers the ratios, the water charges and the new second homes premium.</p>
     <p>Northern Ireland has no council tax; homes there pay domestic rates on a capital value, which this site does not cover.</p>
 

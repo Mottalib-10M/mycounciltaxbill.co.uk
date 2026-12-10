@@ -51,7 +51,7 @@ ${h.table(['Police area', 'Councils', 'Police, Band D', 'Average Band D'], arows
 
 <h2>Using the calculator for a Welsh home</h2>
 <p>The calculator starts on Swansea, Band C, where two adults pay ${h.m2(h.E.bandCharge(sw, 2))} and an adult living alone ${h.m2(swOne.annual)}. Choose your council and band, from A to I, then who lives there. The ${h.pc(h.P.discounts.singlePerson)} single person discount, the student exemption and the Disabled Band Reduction work as in England. For a second home or a long-term empty home, enter the premium your council has set: the ${h.src('wales_premiums', 'Welsh Government guidance on premiums')} lets each council choose a rate up to ${h.pc(h.P.premiums.wales.max)}.</p>
-${h.box('Bands will change', `<p>Wales plans to revalue every home with new bands from 2028. The new values and ratios are still to come; the ${h.a('wales-council-tax-revaluation', 'revaluation page')} sets out what the 2024 Act already fixes.</p>`, 'info')}
+${h.box('Bands will change', `<p>Wales plans to revalue every home with new bands: the law says 2028, and a draft Order laid in November 2026 would move it to 2032, subject to a Senedd vote. The new values and ratios are still to come; the ${h.a('wales-council-tax-revaluation', 'revaluation page')} sets out what the 2024 Act already fixes.</p>`, 'info')}
 `;
   },
 });
