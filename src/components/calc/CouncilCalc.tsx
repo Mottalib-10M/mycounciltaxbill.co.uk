@@ -13,7 +13,7 @@ import CouncilSelect from './CouncilSelect';
 import { bill, councilById, letters, maxPremium, defaultPremium, rankIn, inNation, NATION_NAME, COUNCILS, type Household, type Occupancy } from '../../lib/engine/counciltax';
 import { P } from '../../lib/engine/params';
 import { formatMoney } from '../../lib/format';
-import { readParams, num, str, updateURL } from '../../lib/url-state';
+import { readParams, num, str, updateURL, lienPartage } from '../../lib/url-state';
 
 interface Props { council?: string; band?: number; household?: Household; occupancy?: Occupancy; methodHref: string; challengeHref?: string; idPrefix?: string }
 const m = (n: number) => formatMoney(Math.round(n), 0);
@@ -57,7 +57,7 @@ export default function CouncilCalc({ council: c0 = 'birmingham', band: b0 = 1, 
   const r = useMemo(() => bill({ council, band: b, household, occupancy, disabled, emptyYears: years, premium, instalments: inst, water }), [council, b, household, occupancy, disabled, years, premium, inst, water]);
   const rk = rankIn(c, inNation(c.nation));
   const cheapest = inNation(c.nation).reduce((a, x) => (x.bandD < a.bandD ? x : a));
-  const share = () => { try { navigator.clipboard.writeText(window.location.href); setCopied(true); setTimeout(() => setCopied(false), 2000); } catch { /* clipboard refused */ } };
+  const share = () => { try { navigator.clipboard.writeText(lienPartage()); setCopied(true); setTimeout(() => setCopied(false), 2000); } catch { /* clipboard refused */ } };
   const id = (x: string) => `${idPrefix}-${x}`;
   const capText = occupancy === 'main' ? '' : cap === null ? 'Your council sets it; 100% is the national default' : cap === 0 ? 'No premium at this stage' : `Up to ${Math.round(cap * 100)}% here; 0 if your council does not charge it`;
 
