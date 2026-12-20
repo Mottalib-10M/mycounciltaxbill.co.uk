@@ -33,7 +33,7 @@ export default function MiniSim({ kind, href, nextHref, defaults = {}, primary =
           {spec.inputs.map((i) => i.options
             ? <SelectField key={i.id} id={fid(i.id)} label={i.label} value={String(v[i.id])} onChange={(x) => set(i.id)(Number(x))} options={i.options} help={i.help} />
             : <NumberField key={i.id} id={fid(i.id)} label={i.label} value={v[i.id]} onChange={set(i.id)} unit={i.unit} max={i.max} decimals={i.decimals} help={i.help} />)}
-          {carried && v.annual === carried.annual && <p className="text-xs text-navy-700">Estimate carried from the band calculator: {carried.from}. It is not your real bill: type the yearly amount printed on your demand notice to replace it.</p>}
+          {carried && v.annual === carried.annual && <p className="text-xs text-navy-700">Estimate carried from the calculator: {carried.from}. It is not your real bill: type the yearly amount printed on your demand notice to replace it.</p>}
         </form>
         <div aria-live="polite" {...(primary ? { 'data-resultat': '' } : {})} className="self-start border-l-4 border-accent-500 bg-accent-50 p-4">
           <p className="text-sm font-medium text-navy-700">{out.head[0]}</p>

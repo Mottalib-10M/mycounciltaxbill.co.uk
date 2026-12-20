@@ -13,9 +13,9 @@ import CouncilSelect from './CouncilSelect';
 import { bill, councilById, letters, maxPremium, defaultPremium, rankIn, inNation, NATION_NAME, COUNCILS, type Household, type Occupancy } from '../../lib/engine/counciltax';
 import { P } from '../../lib/engine/params';
 import { formatMoney } from '../../lib/format';
-import { readParams, num, str, updateURL, lienPartage } from '../../lib/url-state';
+import { readParams, num, str, updateURL, lienPartage, encodeState, CARRY } from '../../lib/url-state';
 
-interface Props { council?: string; band?: number; household?: Household; occupancy?: Occupancy; methodHref: string; challengeHref?: string; idPrefix?: string }
+interface Props { council?: string; band?: number; household?: Household; occupancy?: Occupancy; methodHref: string; challengeHref?: string; paymentsHref?: string; idPrefix?: string }
 const m = (n: number) => formatMoney(Math.round(n), 0);
 const m2 = (n: number) => formatMoney(n, 2);
 const HOUSEHOLD = [
@@ -27,7 +27,7 @@ const HOUSEHOLD = [
 const OCC = [{ value: 'main', label: 'Someone’s main home' }, { value: 'second', label: 'Second home, furnished' }, { value: 'empty', label: 'Empty and unfurnished' }];
 const COLORS = ['#1F3A68', '#7a8fb3', '#8A1538', '#b45309', '#475569', '#14532d', '#0e7490'];
 
-export default function CouncilCalc({ council: c0 = 'birmingham', band: b0 = 1, household: h0 = 'two', occupancy: o0 = 'main', methodHref, challengeHref, idPrefix = 'ct' }: Props) {
+export default function CouncilCalc({ council: c0 = 'birmingham', band: b0 = 1, household: h0 = 'two', occupancy: o0 = 'main', methodHref, challengeHref, paymentsHref, idPrefix = 'ct' }: Props) {
   const [council, setCouncil] = useState(c0);
   const [band, setBand] = useState(b0);
   const [household, setHousehold] = useState<Household>(h0);
@@ -39,15 +39,18 @@ export default function CouncilCalc({ council: c0 = 'birmingham', band: b0 = 1, 
   const [water, setWater] = useState(true);
   const [copied, setCopied] = useState(false);
 
+  // Choices kept in the tab (never the address), so that coming back from the payments page finds them again.
+  const keep = `ct-state:${idPrefix}:${typeof window === 'undefined' ? '' : window.location.pathname}`;
   useEffect(() => {
-    const u = readParams(window.location.search);
+    let u = readParams(window.location.search);
+    if (!u.toString()) try { u = readParams(sessionStorage.getItem(keep) || ''); } catch { /* storage refused */ }
     if (!u.toString()) return;
     const c = str(u, 'c', c0); if (COUNCILS.some((x) => x.id === c)) setCouncil(c);
     setBand(num(u, 'b', b0)); setHousehold((str(u, 'h', h0) as Household)); setOccupancy(str(u, 'o', o0) as Occupancy);
     setDisabled(str(u, 'd', '0') === '1'); setYears(num(u, 'y', 2)); setInst(num(u, 'i', 10) === 12 ? 12 : 10); setWater(str(u, 'w', '1') !== '0');
     const pp = u.get('p'); setPremiumPc(pp === null ? null : num(u, 'p', 100));
   }, []);
-  useEffect(() => { updateURL({ c: council, b: band, h: household === 'two' ? undefined : household, o: occupancy === 'main' ? undefined : occupancy, d: disabled ? 1 : undefined, y: occupancy === 'empty' ? years : undefined, p: premiumPc ?? undefined, i: inst === 12 ? 12 : undefined, w: water ? undefined : 0 }); }, [council, band, household, occupancy, disabled, years, premiumPc, inst, water]);
+  useEffect(() => { const st = { c: council, b: band, h: household === 'two' ? undefined : household, o: occupancy === 'main' ? undefined : occupancy, d: disabled ? 1 : undefined, y: occupancy === 'empty' ? years : undefined, p: premiumPc ?? undefined, i: inst === 12 ? 12 : undefined, w: water ? undefined : 0 }; updateURL(st); try { sessionStorage.setItem(keep, encodeState(st)); } catch { /* storage refused */ } }, [council, band, household, occupancy, disabled, years, premiumPc, inst, water]);
 
   const c = councilById(council);
   const L = letters(c.nation);
@@ -96,6 +99,7 @@ export default function CouncilCalc({ council: c0 = 'birmingham', band: b0 = 1, 
             <tr className="total"><td>Bill for the year</td><td className="tabular-nums text-right">{m2(r.annual)}</td></tr>
           </tbody></table>
           <p className="mt-2 text-xs text-navy-600">{r.rule}. {r.premiumNote}</p>
+          {paymentsHref && r.annual > 0 && c.nation !== 'scotland' && <a href={paymentsHref} onClick={() => { try { sessionStorage.setItem(CARRY, JSON.stringify({ annual: Math.round(r.annual * 100) / 100, from: `${c.name}, Band ${L[b]}, ${P.taxYear}` })); } catch { /* the link still opens the page */ } }} className="mt-3 inline-block rounded border border-accent-600 bg-white px-3 py-1.5 text-sm font-medium text-accent-800 hover:bg-accent-100">Compare 10 and 12 monthly payments for this bill</a>}
         </div>
       </div>
       <div className="mt-5 grid gap-4 border-t border-navy-200 pt-4 md:grid-cols-2">
