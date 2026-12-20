@@ -11,6 +11,7 @@ import { describe, it, expect } from 'vitest';
 import * as E from '../src/lib/engine/counciltax';
 import { P } from '../src/lib/engine/params';
 import { getSpec, SPEC_IDS } from '../src/lib/mini-specs';
+import { parseLocaleNumber } from '../src/lib/format';
 
 describe('council data', () => {
   it('has every council of the three tables', () => {
@@ -141,6 +142,20 @@ describe('instalments (1992 regulations, Schedule 1)', () => {
     expect(p.first).toBe(181.81);
     expect(p.first + 9 * p.regular).toBeCloseTo(1837.81, 2);
   });
+  it('the first pence are kept: 2,400.01 is 240.01 + 9 x 240 and 200.01 + 11 x 200', () => {
+    expect(E.instalmentPlan(2400.01, 10)).toEqual({ first: 240.01, regular: 240 });
+    expect(E.instalmentPlan(2400.01, 12)).toEqual({ first: 200.01, regular: 200 });
+    expect(E.instalmentPlan(2400.02, 10)).toEqual({ first: 240.02, regular: 240 });
+    expect(E.instalmentPlan(2400.49, 12)).toEqual({ first: 200.49, regular: 200 });
+  });
+  it('first + (n - 1) x regular = yearly total, for 00 to 99 pence, 10 and 12 payments', () => {
+    for (const pounds of [0, 9, 87, 1234, 2400, 2245, 5999]) for (let p = 0; p < 100; p++) for (const n of [10, 12]) {
+      const pence = pounds * 100 + p; const r = E.instalmentPlan(pence / 100, n);
+      expect(Math.round(r.first * 100) + (n - 1) * r.regular * 100).toBe(pence);
+      if (pence) expect(Number.isInteger(r.regular) || r.first === r.regular).toBe(true);
+    }
+  });
+  it('a pasted amount with a thousands comma is read whole', () => { expect(parseLocaleNumber('£2,400.01')).toBe(2400.01); expect(parseLocaleNumber('2,400.01')).toBe(2400.01); });
   it('exact division', () => { expect(E.instalmentPlan(1200, 12)).toEqual({ first: 100, regular: 100 }); });
   it('daily charge', () => { expect(E.forDays(3650, 73)).toBe(730); expect(E.daysBetween('2026-04-01', '2027-03-31')).toBe(365); });
 });

@@ -96,13 +96,14 @@ export function defaultPremium(n: Nation, occupancy: Occupancy, emptyYears = 0):
   return maxPremium(n, occupancy, emptyYears) ?? 0;
 }
 
-/** Instalments as the 1992 regulations set them: all but the first rounded to the nearest pound. */
+/** Instalments as the 1992 regulations set them (Schedule 1, paragraph 2(5) and (6)): all but the first rounded
+ *  to the nearest pound, the first takes the rest. Worked in whole pence: 2,400.01 over 10 is 240.01 then 240.00. */
 export function instalmentPlan(total: number, n: number) {
-  if (total <= 0) return { first: 0, regular: 0 };
-  const per = total / n;
-  if (Number.isInteger(r2(per))) return { first: r2(per), regular: r2(per) };
-  const regular = Math.round(per);
-  return { first: r2(total - regular * (n - 1)), regular };
+  const pence = Math.round(total * 100);
+  if (pence <= 0) return { first: 0, regular: 0 };
+  if (pence % (n * 100) === 0) return { first: pence / n / 100, regular: pence / n / 100 };
+  const regular = Math.round(pence / n / 100);
+  return { first: (pence - regular * 100 * (n - 1)) / 100, regular };
 }
 
 export function bill(i: BillInput): Bill {
