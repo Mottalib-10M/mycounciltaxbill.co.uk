@@ -25,6 +25,18 @@ export function str(sp: URLSearchParams, key: string, def: string): string { ret
  *  complète. Un lien entrant « ?x=… » reste lu par readParams. Ne pas remettre replaceState ici. */
 let etat = '';
 export function updateURL(params: Record<string, string | number | boolean | undefined>): void { etat = encodeState(params); }
+/** One success event per tool and per tab, sent only after the visitor changed a field and got a result.
+ *  It carries the name of the tool and nothing typed (no amount, no council). Never on load or with the default values. */
+export function reussite(tool: string): void {
+  try {
+    const k = `ok-${tool}`;
+    if (sessionStorage.getItem(k)) return;
+    sessionStorage.setItem(k, '1');
+    (window as unknown as { gtag?: (...a: unknown[]) => void }).gtag?.('event', 'tool_success', { tool });
+  } catch { /* storage refused: no event */ }
+}
+/** Amount carried from one calculator to the instalment calculator: kept in the tab, never in the address. */
+export const CARRY = 'carry-instalments';
 /** Lien partageable avec les valeurs saisies, construit seulement quand le visiteur le copie. */
 export function lienPartage(): string {
   const { origin, pathname, search } = window.location;

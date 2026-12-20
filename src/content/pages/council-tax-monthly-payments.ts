@@ -6,7 +6,7 @@ export default definePage({
   order: 10,
   mini: { kind: 'mini:instalments' },
   related: ['council-tax-moving-house', 'home', 'council-tax-single-person-discount', 'council-tax-increase-2026'],
-  sources: ['leg_instalments', 'gov_paying', 'gov_ctr', 'mhclg_levels', 'wales_levels', 'leg_scot_warrant'],
+  sources: ['leg_instalments', 'gov_paying', 'gov_find_council', 'gov_ctr', 'mhclg_levels', 'wales_levels', 'leg_scot_warrant'],
   slug: 'council-tax-monthly-payments',
   nav: 'Monthly payments',
   card: '10 or 12 instalments to the penny, the rounding rule, and what happens after a missed payment.',
@@ -60,7 +60,7 @@ ${h.table(['Council', 'Band', 'Year', `${D}: first`, `${D}: others`, `${T}: firs
 <p>The same thing happens when a bill is revised upwards during the year, for example because a discount ends or a band rises after a review. The council recalculates the balance and spreads it over the instalments that remain. A revision downwards works the other way: the remaining payments shrink, or a credit is refunded if the account is in surplus.</p>
 
 <h2>Dates, Direct Debit and other ways to pay</h2>
-<p>The regulations require the instalments to fall in consecutive months and on the same day of each month; the council chooses the day and prints the schedule on the demand notice. Direct Debit is the usual method, and many councils let you pick from a short list of collection dates. You can also pay online by card, by bank transfer, by phone or at a Post Office or PayPoint counter with the barcode on the bill, depending on the council. Paying the whole year in one sum is always allowed, and the total is the same as on any plan.</p>
+<p>The regulations require the instalments to fall in consecutive months and on the same day of each month; the council chooses the day and prints the schedule on the demand notice. Direct Debit is the usual method, and many councils let you pick from a short list of collection dates. You can also pay online by card, by bank transfer, by phone or at a Post Office or PayPoint counter with the barcode on the bill, depending on the council. Paying the whole year in one sum is always allowed, and the total is the same as on any plan. Requests to switch plan or change the date go to the council that sent the bill: the ${h.src('gov_find_council', 'GOV.UK postcode search')} gives its website.</p>
 ${h.box('Before you change plan', `<p>Check the date of the first instalment on the new notice. Moving from ${D} to ${T} lowers each payment, but the first payment of the new schedule can come sooner than you expect if the council reissues the notice mid-month.</p>`, 'tip')}
 
 <h2>Weekly, fortnightly or other council schemes</h2>

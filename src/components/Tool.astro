@@ -20,4 +20,4 @@ for (const [k, v] of Object.entries(props)) {
 }
 ---
 {kind === 'ct' && <CouncilCalc client:load {...props} methodHref={methodHref} challengeHref={route('challenge-council-tax-band', 'en')} idPrefix={idPrefix ?? 'ct'} />}
-{mini && <MiniSim client:load kind={mini} href={href} defaults={numDefaults} primary={primary} idPrefix={idPrefix ?? (primary ? 'p' : 'm')} />}
+{mini && <MiniSim client:load kind={mini} href={href} nextHref={route('council-tax-monthly-payments', 'en')} defaults={numDefaults} primary={primary} idPrefix={idPrefix ?? (primary ? 'p' : 'm')} />}

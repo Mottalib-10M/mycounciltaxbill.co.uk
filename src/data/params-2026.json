@@ -389,6 +389,12 @@
         "en": "GOV.UK, Council Tax: paying your bill"
       }
     },
+    "gov_find_council": {
+      "url": "https://www.gov.uk/find-local-council",
+      "label": {
+        "en": "GOV.UK, Find your local council"
+      }
+    },
     "leg_instalments": {
       "url": "https://www.legislation.gov.uk/uksi/1992/613/schedule/1",
       "label": {

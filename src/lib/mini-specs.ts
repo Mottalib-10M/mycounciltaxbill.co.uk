@@ -53,7 +53,9 @@ const SPECS: Record<string, MiniSpec> = {
     inputs: [council('bristol'), bandIn(3, true), { id: 'years', label: 'Years at this address', def: 6, unit: 'yrs', max: 60, decimals: 0 }],
     run: (v) => { const c = C(v); const b = band(c, v.band); if (b === 0) return { head: ['Already the lowest band', m(0)], rows: [['Band A charge', m2(E.bandCharge(c, 0))]] };
       const now = bill(c, b), low = bill(c, b - 1); const y = now.annual - low.annual;
-      return { head: ['Saving a year', m(y)], rows: [[`Band ${E.letters(c.nation)[b]}`, m2(now.annual)], [`Band ${E.letters(c.nation)[b - 1]}`, m2(low.annual)], [`Over ${Math.round(v.years)} years at ${TY} rates`, m(y * Math.round(v.years))]],
+      const L = E.letters(c.nation); const nx = (x: number, a: number) => ({ label: `Band ${L[x]}, ${m2(a)}`, annual: a, from: `${c.name}, Band ${L[x]}, ${TY}, two adults` });
+      return { head: ['Saving a year', m(y)], rows: [[`Band ${L[b]}`, m2(now.annual)], [`Band ${L[b - 1]}`, m2(low.annual)], [`Over ${Math.round(v.years)} years at ${TY} rates`, m(y * Math.round(v.years))]],
+        next: [nx(b, now.annual), nx(b - 1, low.annual)],
         note: 'A challenge can also move the band up. The refund covers the time you lived there, at each year’s rates.' }; },
   },
   'second-home': {
@@ -87,10 +89,13 @@ const SPECS: Record<string, MiniSpec> = {
       return { head: ['Bill for the year', m(r.annual)], rows: [['Adults who count', String(counted)], ['Discount', `${Math.round(r.discountRate * 100)}%`], ['Saving', m2(r.discount + r.waterDiscount)]], note: counted === 0 ? 'If everyone is a full-time student or severely mentally impaired, the home is exempt instead of 50% off.' : undefined }; },
   },
   instalments: {
-    title: '10 or 12 instalments, to the penny', cta: 'Get the yearly bill for your home', ctaPage: 'home',
+    title: '10 or 12 instalments, to the penny (England and Wales)', cta: 'Get the yearly bill for your home', ctaPage: 'home',
     inputs: [{ id: 'annual', label: 'Bill for the year', def: 2245, unit: '£', max: 1_000_000, decimals: 2 }],
     run: (v) => { const a = E.instalmentPlan(v.annual, 10), b = E.instalmentPlan(v.annual, 12);
-      return { head: ['Monthly over 12', m2(b.regular)], rows: [['10 payments: first', m2(a.first)], ['10 payments: the other nine', m2(a.regular)], ['12 payments: first', m2(b.first)], ['12 payments: the other eleven', m2(b.regular)]], note: 'Each payment after the first is rounded to the nearest pound; the first takes the difference.' }; },
+      const sum = (p: { first: number; regular: number }, n: number) => m2((Math.round(p.first * 100) + (n - 1) * p.regular * 100) / 100);
+      return { head: ['12 payments: the first', m2(b.first)], rows: [['12 payments: each of the other eleven', m2(b.regular)], ['12 payments: total, April to March', sum(b, 12)],
+        ['10 payments: the first', m2(a.first)], ['10 payments: each of the other nine', m2(a.regular)], ['10 payments: total, April to January', sum(a, 10)], ['Months with no payment', '10 payments: February and March. 12 payments: none']],
+        note: 'Same yearly total on both plans. Each payment after the first is rounded to the nearest pound and the first takes the difference (1992 regulations, Schedule 1). In Scotland the council sets the instalments: read your bill.' }; },
   },
   move: {
     title: 'Council tax for part of the year', cta: 'Full year bill', ctaPage: 'home',
