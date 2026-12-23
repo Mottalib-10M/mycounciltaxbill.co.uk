@@ -10,10 +10,10 @@ export default definePage({
   updated: '2026-12-23',
   slug: 'wales-council-tax-revaluation',
   nav: 'Wales revaluation',
-  card: 'What the 2024 Act fixes for the 2028 revaluation, what is still open, and today\'s nine bands.',
-  title: 'Council Tax Revaluation Wales 2028: What Is Known So Far',
+  card: 'What the 2024 Act fixes for the 2032 revaluation, what is still open, and today\'s nine bands.',
+  title: 'Council Tax Revaluation Wales 2032: What Is Known So Far',
   description: 'Council tax revaluation in Wales, moved from April 2028 to 2032: what the 2024 Act fixes, the five-year cycle, Band I and the new bands still to be published.',
-  h1: 'Council tax revaluation in Wales: the 2028 timetable',
+  h1: 'Council tax revaluation in Wales: the 2032 timetable',
   intro: 'The 2024 Act set 2028 for the next council tax revaluation in Wales. An Order made on 16 December 2026 has moved it to 2032. The new bands, values and ratios are still to come.',
   resume: (h) => {
     const P = h.P; const W = P.bands.wales; const g = h.E.bill({ council: 'gwynedd', band: 4 });
