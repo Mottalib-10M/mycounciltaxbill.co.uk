@@ -7,7 +7,7 @@ export default definePage({
   tool: { kind: 'ct', props: { council: 'cardiff', band: 3 } },
   related: ['region-wales', 'wales-council-tax-revaluation', 'second-home-council-tax', 'check-council-tax-band'],
   sources: ['leg_wales_fire', 'wales_levels', 'wales_reform', 'wales_reval_order_2026', 'wales_premiums', 'gov_bands', 'voa_check'],
-  updated: '2026-12-10',
+  updated: '2026-12-23',
   slug: 'cardiff-council-tax',
   nav: 'Cardiff',
   card: 'Cardiff bands A to I for 2026/27, the police and community council shares, Welsh premiums and the 2028 revaluation.',
@@ -52,7 +52,7 @@ ${h.table(['Council', 'Band C', 'Band D', 'Police at D', 'Change on 2025/26'], r
 <p>Welsh councils may charge a premium of up to ${h.pc(h.P.premiums.wales.max)} on second homes and on homes empty for a year or more, under the ${h.src('wales_premiums', 'Welsh Government premiums guidance')}. Each council chooses its own rate and can set different rates for different lengths of time empty. Check Cardiff Council's rate for ${h.P.taxYear} before relying on a figure, then type it into the calculator; the ${h.a('second-home-council-tax', 'second home guide')} explains the exceptions, such as homes on the market or awaiting probate.</p>
 
 <h2>The 2028 revaluation</h2>
-<p>The Local Government Finance (Wales) Act 2024 sets a revaluation of every home in Wales, with new bands taking effect in April 2028, and then every five years, as set out in the ${h.src('wales_reform', 'Welsh Tax Policy Report 2025')}. On ${h.date(h.P.next.walesReval.orderLaid)} the Welsh Government laid a draft Order that would move that date to ${h.P.next.walesReval.proposed}, subject to approval by the Senedd, which is due to debate it in December 2026 (${h.src('wales_reval_order_2026', 'written statement of 24 November 2026')}). Some Cardiff homes will move up a band and others down; the new bands, their value ranges and their ratios are still to come. Until then, the current band on the ${h.src('voa_check', 'GOV.UK search')} is the one used for your bill, and the ${h.a('wales-council-tax-revaluation', 'revaluation guide')} follows each step of the reform.</p>
+<p>The Local Government Finance (Wales) Act 2024 set a revaluation of every home in Wales, with new bands taking effect in April 2028, and then every five years, as set out in the ${h.src('wales_reform', 'Welsh Tax Policy Report 2025')}. On ${h.date(h.P.next.walesReval.orderLaid)} the Welsh Government laid a draft Order to move that date to ${h.P.next.walesReval.proposed} (${h.src('wales_reval_order_2026', 'written statement of 24 November 2026')}). The Senedd approved it, and the Order was made on ${h.date(h.P.next.walesReval.orderMade)} and has been in force since ${h.date(h.P.next.walesReval.orderInForce)} (${h.src('wales_reval_order_made', 'WSI 2026 No. 150')}): the revaluation is now set for 2032. Some Cardiff homes will move up a band and others down; the new bands, their value ranges and their ratios are still to come. Until then, the current band on the ${h.src('voa_check', 'GOV.UK search')} is the one used for your bill, and the ${h.a('wales-council-tax-revaluation', 'revaluation guide')} follows each step of the reform.</p>
 `;
   },
 });

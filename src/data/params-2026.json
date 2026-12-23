@@ -569,6 +569,24 @@
         "en": "MHCLG, Final local government finance settlement: England, 2026 to 2027 to 2028 to 2029 (9 February 2026)"
       }
     },
+    "lgfs_prov_2728": {
+      "url": "https://www.gov.uk/government/consultations/provisional-local-government-finance-settlement-2027-to-2028-consultation/provisional-local-government-finance-settlement-2027-to-2028-consultation",
+      "label": {
+        "en": "MHCLG, Provisional local government finance settlement 2027 to 2028: consultation (17 December 2026)"
+      }
+    },
+    "principles_draft_2728": {
+      "url": "https://www.gov.uk/government/publications/referendums-relating-to-council-tax-increases-principles-england-report-2027-to-2028-draft",
+      "label": {
+        "en": "MHCLG, Draft council tax referendum principles report 2027 to 2028 (17 December 2026)"
+      }
+    },
+    "wales_reval_order_made": {
+      "url": "https://www.legislation.gov.uk/wsi/2026/150/contents/made",
+      "label": {
+        "en": "Council Tax (Revaluation Year) (Amendment) (Wales) Order 2026, WSI 2026 No. 150 (made 16 December 2026)"
+      }
+    },
     "principles_draft_2627": {
       "url": "https://www.gov.uk/government/publications/referendums-relating-to-council-tax-increases-principles-england-report-2026-to-2027-draft",
       "label": {
@@ -643,7 +661,7 @@
     "taxYear": "2027/28",
     "taxYearLong": "1 April 2027 to 31 March 2028",
     "start": "2027-04-01",
-    "retrieved_at": "2026-12-10",
+    "retrieved_at": "2026-12-23",
     "englandPrinciples": {
       "core": 0.0299,
       "asc": 0.02,
@@ -651,6 +669,13 @@
       "districtCash": 5,
       "fireCash": 5,
       "glaPoliceCash": 15,
+      "policeCash": 15,
+      "policeBespoke": [
+        { "names": "Bedfordshire and Durham", "cash": 18.5 },
+        { "names": "West Midlands and Northumbria", "cash": 26 }
+      ],
+      "sixCouncils": { "pct": 0.05, "cash": 150 },
+      "provisionalNote": "Provisional settlement 2027-28 consultation (MHCLG, 17 December 2026, read 2026-12-23), para. 3.2.1-3.2.4: core 3%, ASC 2%, districts 3% or £5, fire £5, police £15 for the majority, £18.50 Bedfordshire and Durham, £26 West Midlands and Northumbria; 5% plus £150 proposed, subject to consultation, for the six councils in 2027-28 and 2028-29. To be confirmed at the final settlement (February 2027).",
       "note": "Referendum principles for 2026-27 to 2028-29 in the Core Spending Power explanatory note of the final multi-year settlement (9 February 2026, para. 8): 3% core, 2% adult social care, greater of 3% or £5 for shire districts, £5 fire, £15 GLA police. A rise of 3% or more triggers a referendum, hence 2.99% and 4.99% on this site. Confirmed formally each year in the principles report laid with the final settlement."
     },
     "noPrinciples2728": [
@@ -661,6 +686,7 @@
       "city-of-london",
       "wandsworth"
     ],
+    "englandProvisional": "2026-12-17",
     "englandProvisionalPrev": "2025-12-17",
     "walesProvisionalPrev": "2025-11-24",
     "scotBudgetPrev": "2026-01-13",
@@ -716,7 +742,9 @@
       "inLaw": "1 April 2028",
       "proposed": "1 April 2032",
       "orderLaid": "2026-11-24",
-      "status": "draft Order laid, subject to Senedd approval (debate announced for December 2026); not approved on 2026-12-10"
+      "orderMade": "2026-12-16",
+      "orderInForce": "2026-12-22",
+      "status": "WSI 2026 No. 150: draft approved by resolution of Senedd Cymru, Order made 16 December 2026, in force 22 December 2026; section 22B(3B) of the 1992 Act now reads 2032 (legislation.gov.uk, read 2026-12-23)"
     }
   }
 }

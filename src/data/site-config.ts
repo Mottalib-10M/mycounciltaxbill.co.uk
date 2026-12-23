@@ -14,7 +14,7 @@ export { date as LAST_UPDATED } from './date-maj.json';
  *  inchangés depuis (relu le 2026-12-10). Une page retouchée sur le fond porte sa propre date (PageDef.updated). */
 export const PAGE_DATE_DEFAULT = '2026-10-19';
 /** Accueil : bloc 2027/28 ajouté le 2026-11-24, réévaluation galloise corrigée le 2026-12-10. */
-export const HOME_DATES = { published: '2026-10-19', updated: '2026-12-10' };
+export const HOME_DATES = { published: '2026-10-19', updated: '2026-12-23' };
 export const AUTHOR_NAME = 'Radif Partners';
 export const AUTHOR_ROLE: Record<string, string> = {"en": "Independent publisher of council tax bill calculators for England, Wales and Scotland"};
 export const AUTHOR_DESC: Record<string, string> = {"en": "Radif Partners builds My Council Tax Bill from the council tax tables the three governments publish each March: MHCLG's Tables 9 and 10 for the 296 billing authorities of England, the Welsh Government's figures for its 22 councils and the Scottish Government's Council Tax by band for 32 councils, plus Scottish Water's charges. The engine applies the band ratios of each nation, the 25% and 50% discounts, student and other exemptions, the Disabled Band Reduction and the second and empty homes premiums, each rule cited from legislation.gov.uk, GOV.UK, gov.wales or gov.scot. No council, agent or adviser pays for the site."};
